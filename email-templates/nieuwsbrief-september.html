@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Talent Insights - September 2025</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif; 
+            line-height: 1.7; 
+            color: #4A4A4A; 
+            background: #f5f5f5; 
+            margin: 0; 
+            padding: 0; 
+        }
+        .container { 
+            max-width: 700px; 
+            margin: 0 auto; 
+            background: white; 
+            box-shadow: 0 2px 16px rgba(0,0,0,0.1);
+        }
+        .header { 
+            background: linear-gradient(135deg, #4A4A4A 0%, #2a2a2a 100%);
+            padding: 50px 40px; 
+            text-align: center; 
+        }
+        .header .month {
+            color: #F5A623;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            margin: 0 0 5px 0;
+        }
+        .header-title { 
+            color: white;
+            font-size: 36px; 
+            font-weight: 700; 
+            margin: 0;
+            line-height: 1.2;
+        }
+        .header .tagline {
+            color: #cccccc;
+            font-size: 16px;
+            margin: 10px 0 0 0;
+        }
+        .header .tagline strong {
+            color: #F5A623;
+        }
+        .content { 
+            padding: 40px 40px; 
+        }
+        .section {
+            border-bottom: 1px solid #e5e5e5;
+            padding: 40px 0;
+        }
+        .section:last-of-type {
+            border-bottom: none;
+        }
+        h2 {
+            color: #4A4A4A;
+            font-size: 26px;
+            font-weight: 700;
+            margin: 0 0 25px 0;
+            border-left: 4px solid #F5A623;
+            padding-left: 15px;
+        }
+        h3 {
+            color: #4A4A4A;
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0 0 10px 0;
+        }
+        p {
+            font-size: 15px;
+            line-height: 1.6;
+            margin: 15px 0;
+            color: #555;
+        }
+        strong {
+            color: #4A4A4A;
+        }
+        .intro {
+            font-size: 17px;
+            color: #555;
+            line-height: 1.6;
+        }
+        .intro strong.brand {
+            color: #F5A623;
+        }
+        .stats-grid {
+            margin: 25px 0;
+        }
+        .stat-row {
+            display: table;
+            width: 100%;
+            margin-bottom: 15px;
+        }
+        .stat-cell {
+            display: table-cell;
+            width: 48%;
+            background: linear-gradient(to bottom right, #f8f9fa, #ffffff);
+            border-left: 3px solid #F5A623;
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+        }
+        .stat-cell:first-child {
+            margin-right: 4%;
+        }
+        .stat-number {
+            color: #F5A623;
+            font-size: 32px;
+            font-weight: 700;
+            line-height: 1;
+            margin: 0 0 8px 0;
+        }
+        .stat-label {
+            color: #555;
+            font-size: 14px;
+            line-height: 1.4;
+            margin: 0;
+        }
+        .takeaway-box {
+            background: linear-gradient(to bottom right, #f8f9fa, #e5e7eb);
+            border-left: 4px solid #4A4A4A;
+            padding: 25px;
+            margin: 25px 0 0 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .takeaway-box .icon {
+            font-size: 20px;
+            margin-right: 8px;
+        }
+        .takeaway-box .title {
+            color: #4A4A4A;
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0 0 12px 0;
+        }
+        .takeaway-box p {
+            margin: 0;
+            font-size: 15px;
+        }
+        .job-listing {
+            background-color: #f8f9fa;
+            border-left: 4px solid #F5A623;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 0 8px 8px 0;
+        }
+        .job-listing .title {
+            color: #4A4A4A;
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0 0 8px 0;
+        }
+        .job-listing .description {
+            color: #555;
+            font-size: 14px;
+            margin: 0 0 8px 0;
+        }
+        .job-listing .meta {
+            color: #777;
+            font-size: 13px;
+            margin: 0;
+        }
+        .job-listing .salary {
+            color: #F5A623;
+            font-weight: 600;
+        }
+        table.salary-table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 1px solid #e5e5e5;
+            border-radius: 8px;
+            margin: 25px 0;
+        }
+        table.salary-table thead {
+            background-color: #4A4A4A;
+        }
+        table.salary-table th {
+            padding: 15px;
+            text-align: left;
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 700;
+        }
+        table.salary-table th:not(:first-child) {
+            text-align: right;
+        }
+        table.salary-table td {
+            padding: 12px;
+            color: #555;
+            font-size: 14px;
+            border-bottom: 1px solid #e5e5e5;
+        }
+        table.salary-table td:not(:first-child) {
+            text-align: right;
+        }
+        table.salary-table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        table.salary-table tr:last-child td {
+            border-bottom: none;
+        }
+        .trend-up {
+            color: #48BB78;
+            font-weight: 600;
+        }
+        .trend-stable {
+            color: #777;
+        }
+        .news-item {
+            margin-bottom: 25px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #e5e5e5;
+        }
+        .news-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+            margin-bottom: 0;
+        }
+        .news-item .news-title {
+            color: #4A4A4A;
+            font-size: 16px;
+            font-weight: 700;
+            margin: 0 0 8px 0;
+        }
+        .news-item p {
+            margin: 0;
+            font-size: 14px;
+            color: #555;
+        }
+        .tip-box {
+            margin-bottom: 25px;
+        }
+        .tip-box .tip-title {
+            color: #F5A623;
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0 0 10px 0;
+        }
+        .tip-box p {
+            margin: 0;
+        }
+        .agenda-item {
+            background: #fff8f0;
+            border-left: 4px solid #F5A623;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 0 8px 8px 0;
+        }
+        .agenda-item .date {
+            color: #4A4A4A;
+            font-weight: 700;
+            margin: 0 0 5px 0;
+            font-size: 15px;
+        }
+        .agenda-item .event {
+            color: #777;
+            font-size: 14px;
+            margin: 0;
+        }
+        .cta-section {
+            padding: 50px 40px;
+            text-align: center;
+            background: linear-gradient(to bottom right, #f8f9fa, #e5e7eb);
+        }
+        .cta-section h2 {
+            border: none;
+            padding: 0;
+            font-size: 28px;
+            margin: 0 0 15px 0;
+        }
+        .cta-section p {
+            font-size: 17px;
+            max-width: 500px;
+            margin: 0 auto 30px;
+        }
+        .cta-buttons {
+            display: table;
+            margin: 0 auto;
+        }
+        .cta-button {
+            display: inline-block;
+            background: #F5A623;
+            color: white;
+            padding: 16px 40px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 16px;
+            box-shadow: 0 4px 12px rgba(245, 166, 35, 0.3);
+            margin: 0 5px;
+        }
+        .cta-button.secondary {
+            background: transparent;
+            border: 2px solid #F5A623;
+            color: #4A4A4A;
+            box-shadow: none;
+        }
+        .footer { 
+            background: #4A4A4A; 
+            color: white; 
+            padding: 40px; 
+            text-align: center; 
+        }
+        .footer .brand {
+            color: #F5A623;
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0 0 10px 0;
+        }
+        .footer .tagline {
+            font-style: italic;
+            color: #F5A623;
+            margin: 0 0 20px 0;
+            font-size: 14px;
+        }
+        .footer p {
+            font-size: 14px;
+            margin: 8px 0;
+            color: #cccccc;
+        }
+        .footer a {
+            color: #F5A623;
+            text-decoration: none;
+        }
+        .footer .meta {
+            font-size: 12px;
+            color: #777777;
+            margin-top: 20px;
+        }
+        @media only screen and (max-width: 600px) {
+            .header {
+                padding: 35px 25px;
+            }
+            .header-title {
+                font-size: 28px;
+            }
+            .content {
+                padding: 30px 25px;
+            }
+            .section {
+                padding: 30px 0;
+            }
+            h2 {
+                font-size: 22px;
+            }
+            .stat-row {
+                display: block;
+            }
+            .stat-cell {
+                display: block;
+                width: 100%;
+                margin: 0 0 15px 0;
+            }
+            .stat-cell:first-child {
+                margin-right: 0;
+            }
+            table.salary-table {
+                font-size: 12px;
+            }
+            table.salary-table th,
+            table.salary-table td {
+                padding: 8px;
+            }
+            .cta-section {
+                padding: 40px 25px;
+            }
+            .cta-button {
+                display: block;
+                margin: 10px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <p class="month">SEPTEMBER 2025</p>
+            <h1 class="header-title">Tech Talent Insights</h1>
+            <p class="tagline">door <strong>Recruitin</strong></p>
+        </div>
+        
+        <!-- CONTENT -->
+        <div class="content">
+            
+            <!-- INTRO -->
+            <div class="section">
+                <p class="intro">
+                    <strong>Dag {{Naam}},</strong>
+                </p>
+                <p class="intro">
+                    Welkom bij de eerste editie van <strong>Tech Talent Insights</strong> door <strong class="brand">Recruitin</strong>. Elke maand brengen we je de belangrijkste ontwikkelingen op de technische arbeidsmarkt in <strong>Midden-Oost en Zuid Nederland</strong>. Met <strong>data-gedreven inzichten</strong> en praktische tips om jouw recruitment succesvol te maken.
+                </p>
+                <p style="font-size: 15px; color: #777; font-style: italic; margin-top: 20px;">
+                    <strong>The right people, right now</strong> - dat is waar Recruitin voor staat.
+                </p>
+            </div>
+            
+            <!-- KEY STATISTICS -->
+            <div class="section">
+                <h2>📊 De Maand in Cijfers</h2>
+                
+                <div class="stats-grid">
+                    <div class="stat-row">
+                        <div class="stat-cell">
+                            <p class="stat-number">30+</p>
+                            <p class="stat-label">Actieve vacatures<br>in jouw regio</p>
+                        </div>
+                        <div class="stat-cell">
+                            <p class="stat-number">€55-75k</p>
+                            <p class="stat-label">Medior Engineer<br>salaris (Eindhoven)</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-row">
+                        <div class="stat-cell">
+                            <p class="stat-number">+11.5%</p>
+                            <p class="stat-label">Groei technische<br>vacatures vs 2024</p>
+                        </div>
+                        <div class="stat-cell">
+                            <p class="stat-number">35.9%</p>
+                            <p class="stat-label">MKB heeft<br>personeelstekort</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="takeaway-box">
+                    <p class="title"><span class="icon">💡</span>Key Takeaway September:</p>
+                    <p>
+                        De vraag naar technisch talent blijft hoog, met name in de <strong>Brainport-regio</strong> (Eindhoven +6.2% banen in HTSM sector). Robotisering en automatisering nemen toe in het MKB, wat vraagt om nieuwe skills bij bestaand personeel.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- HOT JOBS -->
+            <div class="section">
+                <h2>🔥 Meest Gezochte Functies</h2>
+                <p style="margin-bottom: 25px; color: #777;">
+                    Gebaseerd op 30 recente vacatures in Eindhoven, Utrecht en Enschede:
+                </p>
+                
+                <div class="job-listing">
+                    <p class="title">1. Technisch Engineer / Monteur</p>
+                    <p class="description">Machinebouw, elektrotechniek, mechatronics</p>
+                    <p class="meta">📍 Eindhoven, Best • <span class="salary">€3.200 - €4.575/maand</span></p>
+                </div>
+                
+                <div class="job-listing">
+                    <p class="title">2. Productie & Procesoperator</p>
+                    <p class="description">Voedselverwerkende industrie, chemie</p>
+                    <p class="meta">📍 Utrecht, Veghel • <span class="salary">€2.600 - €3.400/maand</span></p>
+                </div>
+                
+                <div class="job-listing">
+                    <p class="title">3. Maintenance / Equipment Engineer</p>
+                    <p class="description">High-tech industrie, NanoLab faciliteiten</p>
+                    <p class="meta">📍 Hengelo, Enschede • <span class="salary">€3.500 - €5.000/maand</span></p>
+                </div>
+            </div>
+            
+            <!-- SALARY BENCHMARK -->
+            <div class="section">
+                <h2>💰 Salaris Benchmark September 2025</h2>
+                <p style="margin-bottom: 25px; color: #777;">
+                    Actuele salarisranges voor MKB (50-800 medewerkers) in Techniek & Industrie:
+                </p>
+                
+                <table class="salary-table">
+                    <thead>
+                        <tr>
+                            <th>Functie</th>
+                            <th>Junior</th>
+                            <th>Medior</th>
+                            <th>Senior</th>
+                            <th>Trend</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Technisch Engineer</td>
+                            <td>€35-45k</td>
+                            <td>€55-75k</td>
+                            <td>€75-95k</td>
+                            <td class="trend-up">↑ +8%</td>
+                        </tr>
+                        <tr>
+                            <td>Elektrotechnicus</td>
+                            <td>€32-42k</td>
+                            <td>€50-65k</td>
+                            <td>€65-85k</td>
+                            <td class="trend-up">↑ +5%</td>
+                        </tr>
+                        <tr>
+                            <td>Productie Manager</td>
+                            <td>-</td>
+                            <td>€60-75k</td>
+                            <td>€75-95k</td>
+                            <td class="trend-up">↑ +6%</td>
+                        </tr>
+                        <tr>
+                            <td>Maintenance Technician</td>
+                            <td>€30-40k</td>
+                            <td>€45-60k</td>
+                            <td>€60-75k</td>
+                            <td class="trend-up">↑ +4%</td>
+                        </tr>
+                        <tr>
+                            <td>Procesoperator</td>
+                            <td>€28-35k</td>
+                            <td>€35-45k</td>
+                            <td>€45-55k</td>
+                            <td class="trend-stable">→ Stabiel</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="takeaway-box">
+                    <p style="font-size: 14px; margin: 0;">
+                        <strong>Regio-verschillen:</strong> Eindhoven/Brainport gemiddeld +10-15% hoger dan landelijk. Utrecht +5-10%. Enschede/Twente regio baseline. Remote functies -5-10%.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- TRENDS -->
+            <div class="section">
+                <h2>📈 Arbeidsmarkt Trends September</h2>
+                
+                <div style="margin-bottom: 30px;">
+                    <h3>1. Brainport Groei Blijft Aanhouden</h3>
+                    <p>
+                        De Brainport-regio (Zuidoost-Brabant) blijft de motor van de Nederlandse tech-industrie. Met <strong>460.939 banen in 2022</strong> waarvan 46,6% in één van de negen topsectoren, ligt deze regio ver boven het landelijke gemiddelde (35,1%). De HTSM-sector alleen al groeit met <strong>6,2% (+4.704 banen)</strong> en vertegenwoordigt 81.054 banen.
+                    </p>
+                </div>
+                
+                <div style="margin-bottom: 30px;">
+                    <h3>2. Tekort Aan Arbeidskrachten Kritiek</h3>
+                    <p>
+                        Landelijk ondervindt <strong>36,4% van de bedrijven</strong> belemmeringen door arbeidstekort, in ZO-Brabant is dit 35,9%. Online vacatures voor technische beroepen stegen met <strong>+11,5% ten opzichte van 2024</strong>. Innovatieve wervingsstrategieën worden essentieel.
+                    </p>
+                </div>
+                
+                <div style="margin-bottom: 30px;">
+                    <h3>3. Robotisering & Automatisering in Opmars</h3>
+                    <p>
+                        MKB-bedrijven investeren massaal in robotisering. NL Robotics meldt groeiend aantal implementaties bij bedrijven met 50-250 medewerkers. Collaboratieve robots (cobots) worden steeds toegankelijker. <strong>Pilot met €2 miljoen subsidie</strong> beschikbaar voor installatiebedrijven (Ministerie van EZ).
+                    </p>
+                </div>
+                
+                <div>
+                    <h3>4. AI Transformeert Recruitment</h3>
+                    <p>
+                        Traditionele CV's verliezen terrein. Werkgevers focussen op <strong>competentiegericht werven</strong> met assessments en praktijkcases. In 2025 mogelijk eerste volledig geautomatiseerde uitzendbureau dat AI-gedreven matching gebruikt.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- INDUSTRY NEWS -->
+            <div class="section">
+                <h2>⚠️ Industrie Nieuws & Updates</h2>
+                
+                <div class="news-item">
+                    <p class="news-title">Dag van de Techniek - Udenhout (27 september)</p>
+                    <p>
+                        Kreitenmolen bedrijventerrein organiseert opendeurdagen. Van kinder-activiteiten tot serieuze oriëntatie op de arbeidsmarkt voor technische functies. Ideaal voor employer branding en jonge talentwerving.
+                    </p>
+                </div>
+                
+                <div class="news-item">
+                    <p class="news-title">Barneveld Conferentie Arbeidsmarktkrapte (30 september)</p>
+                    <p>
+                        90+ werkgevers, beleidsmakers en onderwijs zoeken gezamenlijk oplossingen. Key thema's: alternatieve wervingskanalen, praktijkleren, en inzet van mensen met afstand tot arbeidsmarkt. Vervolgworkshops in oktober-november.
+                    </p>
+                </div>
+                
+                <div class="news-item">
+                    <p class="news-title">WBSO 2025: Hoger R&D-budget voor Tech MKB</p>
+                    <p>
+                        De WBSO-subsidie (R&D-korting) blijft 32-40% voor technische innovatieprojecten. Aanvragen voor 2025 lopen nu. Tip: combineer met Innovation Box (9% belasting op IP-winsten) voor maximale tax efficiency.
+                    </p>
+                </div>
+                
+                <div class="news-item">
+                    <p class="news-title">Subsidie Robotisering: €2 miljoen voor MKB-installateurs</p>
+                    <p>
+                        Ministerie EZ stelt budget beschikbaar voor arbeidsproductiviteit via robotisering. Samenwerking TU Delft, Robohouse en TNO. Focus op fysiek werk, procesoptimalisatie en aantrekkelijker werkplekken.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- HR TIPS -->
+            <div class="section">
+                <h2>💼 HR Tips: Recruitment in Krappe Markt</h2>
+                
+                <div class="tip-box">
+                    <p class="tip-title">✓ Tip 1: Focus op MBO-talenten</p>
+                    <p>
+                        Jong afgestudeerde MBO'ers landen snel op arbeidsmarkt. Gemeenten en overheden concurreren sterk. Bied coaching en duidelijk doorgroeiperspectief. Waardevol: 2-3 jaar ervaring bouwen voordat ze naar grotere corporates vertrekken.
+                    </p>
+                </div>
+                
+                <div class="tip-box">
+                    <p class="tip-title">✓ Tip 2: Investeer in Zichtbaarheid</p>
+                    <p>
+                        Jongeren weten vaak niet dat MKB-techniek bestaat. Participeer in events zoals Dag van de Techniek, schoolbezoeken, open bedrijfsdagen. Laat zien <strong>hoe</strong> jullie bijdragen aan maatschappij (duurzaamheid, innovatie).
+                    </p>
+                </div>
+                
+                <div class="tip-box">
+                    <p class="tip-title">✓ Tip 3: Competentiegericht Werven</p>
+                    <p>
+                        CV's zijn verleden tijd. Test kandidaten met praktijkcases, portfolio-reviews, en assessments. Focus op wat ze <strong>kunnen</strong>, niet alleen waar ze <strong>geweest zijn</strong>. Dit opent deur naar zijainstromers.
+                    </p>
+                </div>
+                
+                <div class="tip-box">
+                    <p class="tip-title">✓ Tip 4: Omarmen van Flexwerk (met Voorzichtigheid)</p>
+                    <p>
+                        Freelancen blijft populair ondanks Wet DBA. Zorg voor correcte overeenkomsten en transparante arbeidsrelaties. Hybride werken wordt standaard in technische functies waar mogelijk.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- AGENDA -->
+            <div class="section">
+                <h2>📅 Agenda: Wat komt eraan?</h2>
+                
+                <div class="agenda-item">
+                    <p class="date">Oktober 2025</p>
+                    <p class="event">Verdiepende workshops Arbeidsmarktkrapte (Barneveld) - Aanmelden via gemeente</p>
+                </div>
+                
+                <div class="agenda-item">
+                    <p class="date">November 2025</p>
+                    <p class="event">Smart Industry Event (Brainport Eindhoven) - Robotisering & AI in MKB</p>
+                </div>
+                
+                <div class="agenda-item">
+                    <p class="date">Q1 2026</p>
+                    <p class="event">Deadline WBSO-aanvragen eerste tranche 2026</p>
+                </div>
+            </div>
+            
+        </div>
+        
+        <!-- CTA SECTION -->
+        <div class="cta-section">
+            <h2>The Right People, Right Now</h2>
+            <p>
+                Klaar om jouw recruitment naar next level te tillen? <strong>Recruitin</strong> helpt je data-gedreven talent te vinden.
+            </p>
+            <div class="cta-buttons">
+                <a href="mailto:artsrecruitin@gmail.com?subject=Kennismaking%20Recruitin%20via%20Nieuwsbrief&body=Hoi%20Recruitin%20team,%0D%0A%0D%0AIk%20wil%20graag%20kennismaken.%0D%0A%0D%0ABedrijf:%20{{Bedrijfsnaam}}%0D%0AContactpersoon:%20{{Naam}}%0D%0AEmail:%20{{Email}}%0D%0A%0D%0AGroet," class="cta-button">
+                    Start Gesprek via Email
+                </a>
+                <a href="tel:0614314583" class="cta-button secondary">
+                    Bel 06-14314583
+                </a>
+            </div>
+        </div>
+        
+        <!-- FOOTER -->
+        <div class="footer">
+            <p class="brand">recruitin</p>
+            <p class="tagline">the right people, right now</p>
+            
+            <p style="margin-bottom: 20px;">
+                Data-driven recruitment voor de technische en industriële sector<br>
+                Midden-Oost en Zuid Nederland
+            </p>
+            
+            <p>
+                <a href="mailto:artsrecruitin@gmail.com">Email</a> • 
+                <a href="tel:0614314583">06-14314583</a> • 
+                <a href="https://www.recruitin.nl">Website</a>
+            </p>
+            
+            <p class="meta" style="line-height: 1.6;">
+                Je ontvangt deze email omdat je bent ingeschreven voor Tech Talent Insights.<br>
+                <a href="https://form.jotform.com/252784819546068?email={{Email}}">Uitschrijven</a> • 
+                <a href="https://recruitin.nl/privacy">Privacy</a> • 
+                Recruitin B.V. • Nederland
+            </p>
+        </div>
+    </div>
+</body>
+</html>

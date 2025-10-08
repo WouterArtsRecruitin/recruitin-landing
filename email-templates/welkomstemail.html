@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welkom bij Recruitin</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif; 
+            line-height: 1.7; 
+            color: #4A4A4A; 
+            background: #f5f5f5; 
+            margin: 0; 
+            padding: 0; 
+        }
+        .container { 
+            max-width: 600px; 
+            margin: 0 auto; 
+            background: white; 
+        }
+        .header { 
+            background: #4A4A4A; 
+            padding: 35px 30px; 
+            text-align: center; 
+        }
+        .logo {
+            max-width: 200px;
+            height: auto;
+            margin-bottom: 15px;
+        }
+        .header-title { 
+            color: white;
+            font-size: 22px; 
+            font-weight: 600; 
+            margin: 0;
+        }
+        .accent-bar {
+            height: 4px;
+            background: #F5A623;
+        }
+        .content { 
+            padding: 35px 30px; 
+        }
+        .greeting { 
+            font-size: 17px; 
+            margin-bottom: 20px; 
+            color: #4A4A4A; 
+        }
+        .greeting strong { 
+            color: #F5A623; 
+        }
+        p {
+            font-size: 15px;
+            line-height: 1.7;
+            margin: 15px 0;
+            color: #5a5a5a;
+        }
+        ul {
+            color: #5a5a5a;
+            margin: 15px 0;
+            padding-left: 20px;
+        }
+        ul li {
+            margin-bottom: 8px;
+        }
+        .confirmation-box { 
+            background: #fff8f0; 
+            padding: 18px 20px; 
+            border-left: 3px solid #F5A623; 
+            margin: 25px 0; 
+            border-radius: 4px; 
+        }
+        .confirmation-box p {
+            margin: 5px 0;
+            font-size: 14px;
+        }
+        .confirmation-box strong {
+            color: #4A4A4A;
+        }
+        .button { 
+            display: inline-block; 
+            background: #F5A623; 
+            color: white; 
+            padding: 12px 28px; 
+            text-decoration: none; 
+            border-radius: 5px; 
+            margin: 15px 0; 
+            font-weight: 600; 
+            font-size: 14px; 
+        }
+        .divider { 
+            height: 1px; 
+            background: #e0e0e0; 
+            margin: 30px 0; 
+        }
+        .signature { 
+            margin-top: 30px; 
+            font-size: 14px;
+        }
+        .signature .name {
+            font-weight: 600;
+            color: #4A4A4A;
+            margin-bottom: 3px;
+        }
+        .signature .contact {
+            color: #7a7a7a;
+            margin-top: 8px;
+        }
+        .signature .contact a {
+            color: #F5A623;
+            text-decoration: none;
+        }
+        .footer { 
+            background: #4A4A4A; 
+            color: white; 
+            padding: 25px 30px; 
+            text-align: center; 
+            font-size: 12px; 
+        }
+        .footer p { 
+            margin: 8px 0; 
+            opacity: 0.85; 
+        }
+        .footer a { 
+            color: #F5A623; 
+            text-decoration: none; 
+        }
+        .footer .tagline {
+            font-style: italic;
+            color: #F5A623;
+            margin-bottom: 15px;
+        }
+        @media only screen and (max-width: 600px) {
+            .content { 
+                padding: 25px 20px; 
+            }
+            .logo {
+                max-width: 160px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <img src="https://recruitin.nl/wp-content/uploads/2024/logo-wit.png" alt="Recruitin" class="logo">
+            <h1 class="header-title">Welkom bij Recruitin</h1>
+        </div>
+        
+        <div class="accent-bar"></div>
+        
+        <!-- CONTENT -->
+        <div class="content">
+            <div class="greeting">
+                <strong>Dag {{Naam}},</strong>
+            </div>
+            
+            <p>Bedankt voor je inschrijving op onze maandelijkse arbeidsmarkt nieuwsbrief.</p>
+            
+            <div class="confirmation-box">
+                <p><strong>Je inschrijving:</strong><br>
+                {{Bedrijfsnaam}} | {{Functie}}<br>
+                {{Email}}</p>
+            </div>
+            
+            <p><strong>Wat kun je verwachten?</strong></p>
+            <p>Elke maand (1e maandag, 09:00) ontvang je:</p>
+            <ul>
+                <li>Arbeidsmarkt data industrie & techniek Noord-Brabant</li>
+                <li>Salaris benchmarks (elektro, CNC, werktuigbouw)</li>
+                <li>Vacature trends en schaarstes</li>
+            </ul>
+            
+            <p><strong>📅 Eerste nieuwsbrief:</strong> Begin volgende maand</p>
+            
+            <div class="divider"></div>
+            
+            <p style="text-align: center; margin: 25px 0;">
+                <a href="https://recruitin.nl/de-verborgen-kracht-van-eensterke-evp/" class="button">Download gratis whitepaper</a>
+            </p>
+            <p style="text-align: center; font-size: 13px; color: #7a7a7a; margin-top: 10px;">
+                "De Verborgen Kracht van een Sterke EVP"
+            </p>
+            
+            <div class="divider"></div>
+            
+            <div class="signature">
+                <p class="name">Wouter Arts</p>
+                <p style="margin: 3px 0; color: #7a7a7a;">Directeur Recruitin</p>
+            </div>
+        </div>
+        
+        <!-- FOOTER -->
+        <div class="footer">
+            <p style="font-weight: 600; font-size: 14px; margin-bottom: 5px;">recruitin</p>
+            <p class="tagline">the right people, right now</p>
+            
+            <p style="margin-top: 15px;">
+                Je ontvangt deze email als <strong>{{Email}}</strong>
+            </p>
+            <p style="margin-top: 12px;">
+                <a href="https://www.recruitin.nl">www.recruitin.nl</a> | 
+                <a href="https://form.jotform.com/252784819546068?email={{Email}}">Uitschrijven</a> | 
+                <a href="https://recruitin.nl/privacy">Privacy</a>
+            </p>
+            <p style="margin-top: 15px; opacity: 0.7; font-size: 11px;">
+                Recruitin B.V. | Noord-Brabant | KvK: 12345678
+            </p>
+        </div>
+    </div>
+</body>
+</html>
