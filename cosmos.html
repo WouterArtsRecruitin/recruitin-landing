@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kosmos Visualisatie | Recruitin</title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r144/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.144.0/build/three.min.js"></script>
     <style>
         * {
             margin: 0;
@@ -517,7 +517,18 @@
 
         // Initialize when page loads
         window.addEventListener('load', () => {
-            new CosmosVisualization();
+            // Check if THREE.js loaded
+            if (typeof THREE === 'undefined') {
+                document.getElementById('loading').innerHTML = 'Fout: Three.js kon niet worden geladen.<br><small>Probeer de pagina te vernieuwen.</small>';
+                return;
+            }
+            
+            try {
+                new CosmosVisualization();
+            } catch (error) {
+                console.error('Cosmos initialization error:', error);
+                document.getElementById('loading').innerHTML = 'Fout bij het laden van de kosmos.<br><small>Probeer de pagina te vernieuwen.</small>';
+            }
         });
     </script>
 </body>
