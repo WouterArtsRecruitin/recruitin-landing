@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kosmos Visualisatie | Recruitin</title>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.144.0/build/three.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background: #000000;
+            overflow: hidden;
+        }
+        
+        #container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            cursor: grab;
+        }
+        
+        #container.dragging {
+            cursor: grabbing;
+        }
+        
+        .ui-overlay {
+            position: absolute;
+            z-index: 100;
+            pointer-events: none;
+        }
+        
+        .welcome-text {
+            bottom: 15%;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 18px;
+            font-weight: 300;
+            text-align: center;
+            letter-spacing: 0.5px;
+        }
+        
+        .welcome-text .symbol {
+            margin-bottom: 8px;
+            opacity: 0.6;
+            font-size: 14px;
+        }
+        
+        .welcome-text .subtitle {
+            font-size: 14px;
+            opacity: 0.5;
+            margin-top: 8px;
+        }
+        
+        .status-indicator {
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            padding: 8px 12px;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #4ade80;
+            transition: background 0.3s;
+        }
+        
+        .status-dot.manual {
+            background: #64748b;
+        }
+        
+        .star-count {
+            bottom: 20px;
+            left: 20px;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 12px;
+            font-weight: 300;
+        }
+        
+        .loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 18px;
+            font-weight: 300;
+        }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <div class="loading" id="loading">Laden van de kosmos...</div>
+        
+        <div class="ui-overlay welcome-text" id="welcomeText" style="display: none;">
+            <div class="symbol">✦</div>
+            <div>Welkom bij de Kosmos</div>
+            <div class="subtitle">Drag om te verkennen • Scroll om te zoomen</div>
+        </div>
+
+        <div class="ui-overlay status-indicator" id="statusIndicator" style="display: none;">
+            <div class="status-dot" id="statusDot"></div>
+            <span id="statusText">Auto-rotatie</span>
+        </div>
+
+        <div class="ui-overlay star-count" id="starCount" style="display: none;">
+            1.700 sterren
+        </div>
+    </div>
+
+    <script>
+        class CosmosVisualization {
+            constructor() {
+                this.container = document.getElementById('container');
+                this.scene = null;
+                this.camera = null;
+                this.renderer = null;
+                this.starSystems = [];
+                this.animationId = null;
+                this.isDragging = false;
+                this.lastMousePos = { x: 0, y: 0 };
+                this.autoRotate = true;
+                this.rotationSpeed = 0.0002;
+                
+                this.init();
+            }
+
+            // Fibonacci sphere algorithm
+            fibonacciSphere(samples, radius) {
+                const points = [];
+                const phi = Math.PI * (3 - Math.sqrt(5));
+                
+                for (let i = 0; i < samples; i++) {
+                    const y = 1 - (i / (samples - 1)) * 2;
+                    const radiusAtY = Math.sqrt(1 - y * y);
+                    const theta = phi * i;
+                    
+                    const x = Math.cos(theta) * radiusAtY;
+                    const z = Math.sin(theta) * radiusAtY;
+                    
+                    const jitter = 0.05;
+                    const finalRadius = radius * (1 + (Math.random() - 0.5) * jitter);
+                    
+                    points.push({
+                        x: x * finalRadius,
+                        y: y * finalRadius,
+                        z: z * finalRadius
+                    });
+                }
+                
+                return points;
+            }
+
+            generateStarCatalog() {
+                const stars = [];
+                const baseRadius = 18;
+                const positions = this.fibonacciSphere(1700, baseRadius);
+                
+                positions.forEach((pos) => {
+                    const distance = Math.sqrt(pos.x ** 2 + pos.y ** 2 + pos.z ** 2);
+                    
+                    const random = Math.random();
+                    const powerLaw = Math.pow(random, 2.5);
+                    
+                    let size, starType, shapeType;
+                    
+                    if (powerLaw < 0.90) {
+                        size = 0.05 + Math.random() * 0.03;
+                        starType = 'tiny';
+                        shapeType = 'dot';
+                    } else if (powerLaw < 0.98) {
+                        size = 0.08 + Math.random() * 0.02;
+                        starType = 'medium';
+                        shapeType = 'dot';
+                    } else {
+                        size = 0.10 + Math.random() * 0.04;
+                        starType = 'bright';
+                        shapeType = Math.random() < 0.6 ? 'round' : 'cross';
+                    }
+                    
+                    const temp = Math.random();
+                    let color;
+                    
+                    if (temp < 0.05) {
+                        color = new THREE.Color(0.6, 0.7, 1.0);
+                    } else if (temp < 0.15) {
+                        color = new THREE.Color(0.75, 0.82, 1.0);
+                    } else if (temp < 0.70) {
+                        color = new THREE.Color(0.98, 0.98, 1.0);
+                    } else if (temp < 0.85) {
+                        color = new THREE.Color(1.0, 0.95, 0.85);
+                    } else {
+                        color = new THREE.Color(1.0, 0.88, 0.70);
+                    }
+                    
+                    const centerDistance = distance / baseRadius;
+                    let brightness = 0.35 + (1 - centerDistance) * 0.45;
+                    
+                    if (starType === 'bright') {
+                        brightness = Math.min(0.85, brightness * 1.1);
+                    } else if (starType === 'tiny') {
+                        brightness *= 0.9;
+                    }
+                    
+                    stars.push({
+                        position: pos,
+                        color: color,
+                        size: size,
+                        brightness: Math.min(0.85, brightness),
+                        starType: starType,
+                        shapeType: shapeType
+                    });
+                });
+                
+                return stars;
+            }
+
+            createTexture(type) {
+                const canvas = document.createElement('canvas');
+                const ctx = canvas.getContext('2d');
+                
+                switch(type) {
+                    case 'tiny':
+                        canvas.width = 6;
+                        canvas.height = 6;
+                        const tinyGrad = ctx.createRadialGradient(3, 3, 0, 3, 3, 3);
+                        tinyGrad.addColorStop(0, 'rgba(255, 255, 255, 1)');
+                        tinyGrad.addColorStop(0.6, 'rgba(255, 255, 255, 0.8)');
+                        tinyGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+                        ctx.fillStyle = tinyGrad;
+                        ctx.fillRect(0, 0, 6, 6);
+                        break;
+                        
+                    case 'medium':
+                        canvas.width = 12;
+                        canvas.height = 12;
+                        const medGrad = ctx.createRadialGradient(6, 6, 0, 6, 6, 6);
+                        medGrad.addColorStop(0, 'rgba(255, 255, 255, 1)');
+                        medGrad.addColorStop(0.4, 'rgba(255, 255, 255, 0.9)');
+                        medGrad.addColorStop(0.7, 'rgba(255, 255, 255, 0.3)');
+                        medGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+                        ctx.fillStyle = medGrad;
+                        ctx.fillRect(0, 0, 12, 12);
+                        break;
+                        
+                    case 'brightRound':
+                        canvas.width = 24;
+                        canvas.height = 24;
+                        const brightGrad = ctx.createRadialGradient(12, 12, 0, 12, 12, 12);
+                        brightGrad.addColorStop(0, 'rgba(255, 255, 255, 1)');
+                        brightGrad.addColorStop(0.3, 'rgba(255, 255, 255, 0.9)');
+                        brightGrad.addColorStop(0.6, 'rgba(255, 255, 255, 0.3)');
+                        brightGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+                        ctx.fillStyle = brightGrad;
+                        ctx.fillRect(0, 0, 24, 24);
+                        break;
+                        
+                    case 'brightCross':
+                        canvas.width = 24;
+                        canvas.height = 24;
+                        const center = 12;
+                        
+                        // Horizontal beam
+                        const horizGrad = ctx.createLinearGradient(0, center, 24, center);
+                        horizGrad.addColorStop(0, 'rgba(255, 255, 255, 0)');
+                        horizGrad.addColorStop(0.5, 'rgba(255, 255, 255, 1)');
+                        horizGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+                        ctx.fillStyle = horizGrad;
+                        ctx.fillRect(0, center - 1, 24, 2);
+                        
+                        // Vertical beam
+                        const vertGrad = ctx.createLinearGradient(center, 0, center, 24);
+                        vertGrad.addColorStop(0, 'rgba(255, 255, 255, 0)');
+                        vertGrad.addColorStop(0.5, 'rgba(255, 255, 255, 1)');
+                        vertGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+                        ctx.fillStyle = vertGrad;
+                        ctx.fillRect(center - 1, 0, 2, 24);
+                        
+                        // Center glow
+                        const centerGrad = ctx.createRadialGradient(center, center, 0, center, center, 6);
+                        centerGrad.addColorStop(0, 'rgba(255, 255, 255, 1)');
+                        centerGrad.addColorStop(0.6, 'rgba(255, 255, 255, 0.5)');
+                        centerGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+                        ctx.fillStyle = centerGrad;
+                        ctx.fillRect(center - 6, center - 6, 12, 12);
+                        break;
+                }
+                
+                return new THREE.CanvasTexture(canvas);
+            }
+
+            createStarSystem(stars, texture, basePointSize) {
+                if (stars.length === 0) return null;
+                
+                const geometry = new THREE.BufferGeometry();
+                const positions = [];
+                const colors = [];
+                const sizes = [];
+                const alphas = [];
+
+                stars.forEach(star => {
+                    positions.push(star.position.x, star.position.y, star.position.z);
+                    colors.push(star.color.r, star.color.g, star.color.b);
+                    sizes.push(star.size);
+                    alphas.push(star.brightness);
+                });
+
+                geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+                geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+                geometry.setAttribute('size', new THREE.Float32BufferAttribute(sizes, 1));
+                geometry.setAttribute('alpha', new THREE.Float32BufferAttribute(alphas, 1));
+
+                const material = new THREE.ShaderMaterial({
+                    uniforms: {
+                        pointTexture: { value: texture }
+                    },
+                    vertexShader: `
+                        attribute float size;
+                        attribute float alpha;
+                        attribute vec3 color;
+                        varying vec3 vColor;
+                        varying float vAlpha;
+                        
+                        void main() {
+                            vColor = color;
+                            vAlpha = alpha;
+                            vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+                            gl_PointSize = size * ${basePointSize.toFixed(1)} * (300.0 / -mvPosition.z);
+                            gl_Position = projectionMatrix * mvPosition;
+                        }
+                    `,
+                    fragmentShader: `
+                        uniform sampler2D pointTexture;
+                        varying vec3 vColor;
+                        varying float vAlpha;
+                        
+                        void main() {
+                            vec4 texColor = texture2D(pointTexture, gl_PointCoord);
+                            float alpha = texColor.a * vAlpha;
+                            if (alpha < 0.12) discard;
+                            gl_FragColor = vec4(vColor, alpha);
+                        }
+                    `,
+                    transparent: true,
+                    depthWrite: false,
+                    blending: THREE.NormalBlending
+                });
+
+                return new THREE.Points(geometry, material);
+            }
+
+            init() {
+                // Setup scene
+                this.scene = new THREE.Scene();
+                this.scene.background = new THREE.Color(0x000000);
+
+                // Setup camera
+                this.camera = new THREE.PerspectiveCamera(
+                    60,
+                    window.innerWidth / window.innerHeight,
+                    0.1,
+                    1000
+                );
+                this.camera.position.set(0, 0, 50);
+                this.camera.lookAt(0, 0, 0);
+
+                // Setup renderer
+                this.renderer = new THREE.WebGLRenderer({ 
+                    antialias: true,
+                    alpha: true
+                });
+                this.renderer.setSize(window.innerWidth, window.innerHeight);
+                this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+                this.container.appendChild(this.renderer.domElement);
+
+                // Generate star catalog
+                const starCatalog = this.generateStarCatalog();
+
+                // Create textures
+                const textures = {
+                    tiny: this.createTexture('tiny'),
+                    medium: this.createTexture('medium'),
+                    brightRound: this.createTexture('brightRound'),
+                    brightCross: this.createTexture('brightCross')
+                };
+
+                // Separate stars by type
+                const starGroups = {
+                    tiny: starCatalog.filter(s => s.starType === 'tiny'),
+                    medium: starCatalog.filter(s => s.starType === 'medium'),
+                    brightRound: starCatalog.filter(s => s.starType === 'bright' && s.shapeType === 'round'),
+                    brightCross: starCatalog.filter(s => s.starType === 'bright' && s.shapeType === 'cross')
+                };
+
+                // Create star systems
+                const systems = [
+                    this.createStarSystem(starGroups.tiny, textures.tiny, 14),
+                    this.createStarSystem(starGroups.medium, textures.medium, 20),
+                    this.createStarSystem(starGroups.brightRound, textures.brightRound, 30),
+                    this.createStarSystem(starGroups.brightCross, textures.brightCross, 30)
+                ].filter(s => s);
+
+                systems.forEach(system => this.scene.add(system));
+                this.starSystems = systems;
+
+                // Setup event listeners
+                this.setupEventListeners();
+
+                // Start animation
+                this.animate();
+
+                // Show UI
+                this.showUI();
+            }
+
+            setupEventListeners() {
+                // Mouse events
+                this.container.addEventListener('mousedown', (e) => {
+                    this.isDragging = true;
+                    this.autoRotate = false;
+                    this.container.classList.add('dragging');
+                    this.lastMousePos = { x: e.clientX, y: e.clientY };
+                    this.updateStatus();
+                });
+
+                this.container.addEventListener('mousemove', (e) => {
+                    if (this.isDragging) {
+                        const deltaX = e.clientX - this.lastMousePos.x;
+                        const deltaY = e.clientY - this.lastMousePos.y;
+                        
+                        this.starSystems.forEach(system => {
+                            system.rotation.y += deltaX * 0.005;
+                            system.rotation.x += deltaY * 0.005;
+                        });
+                        
+                        this.lastMousePos = { x: e.clientX, y: e.clientY };
+                    }
+                });
+
+                this.container.addEventListener('mouseup', () => {
+                    this.isDragging = false;
+                    this.container.classList.remove('dragging');
+                    setTimeout(() => {
+                        this.autoRotate = true;
+                        this.updateStatus();
+                    }, 2000);
+                });
+
+                this.container.addEventListener('mouseleave', () => {
+                    this.isDragging = false;
+                    this.container.classList.remove('dragging');
+                });
+
+                // Wheel event
+                this.container.addEventListener('wheel', (e) => {
+                    e.preventDefault();
+                    this.camera.position.z = Math.max(35, Math.min(80, this.camera.position.z + e.deltaY * 0.05));
+                });
+
+                // Resize event
+                window.addEventListener('resize', () => {
+                    this.camera.aspect = window.innerWidth / window.innerHeight;
+                    this.camera.updateProjectionMatrix();
+                    this.renderer.setSize(window.innerWidth, window.innerHeight);
+                });
+            }
+
+            animate() {
+                this.animationId = requestAnimationFrame(() => this.animate());
+                
+                if (this.autoRotate && !this.isDragging) {
+                    this.starSystems.forEach(system => {
+                        system.rotation.y += this.rotationSpeed;
+                        system.rotation.x += this.rotationSpeed * 0.3;
+                    });
+                }
+                
+                this.renderer.render(this.scene, this.camera);
+            }
+
+            showUI() {
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('welcomeText').style.display = 'block';
+                document.getElementById('statusIndicator').style.display = 'flex';
+                document.getElementById('starCount').style.display = 'block';
+            }
+
+            updateStatus() {
+                const statusDot = document.getElementById('statusDot');
+                const statusText = document.getElementById('statusText');
+                
+                if (this.autoRotate) {
+                    statusDot.classList.remove('manual');
+                    statusText.textContent = 'Auto-rotatie';
+                } else {
+                    statusDot.classList.add('manual');
+                    statusText.textContent = 'Handmatig';
+                }
+            }
+        }
+
+        // Initialize when page loads
+        window.addEventListener('load', () => {
+            // Check if THREE.js loaded
+            if (typeof THREE === 'undefined') {
+                document.getElementById('loading').innerHTML = 'Fout: Three.js kon niet worden geladen.<br><small>Probeer de pagina te vernieuwen.</small>';
+                return;
+            }
+            
+            try {
+                new CosmosVisualization();
+            } catch (error) {
+                console.error('Cosmos initialization error:', error);
+                document.getElementById('loading').innerHTML = 'Fout bij het laden van de kosmos.<br><small>Probeer de pagina te vernieuwen.</small>';
+            }
+        });
+    </script>
+</body>
+</html>

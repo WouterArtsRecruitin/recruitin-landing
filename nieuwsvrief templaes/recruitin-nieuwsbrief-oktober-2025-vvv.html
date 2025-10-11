@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Talent Insights - Oktober 2025</title>
+    <style>
+        body { 
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif; 
+            line-height: 1.7; 
+            color: #4A4A4A; 
+            background: #f5f5f5; 
+            margin: 0; 
+            padding: 0; 
+        }
+        .container { 
+            max-width: 700px; 
+            margin: 0 auto; 
+            background: white; 
+        }
+        .header { 
+            background: linear-gradient(135deg, #4A4A4A 0%, #2a2a2a 100%);
+            padding: 50px 40px; 
+            text-align: center; 
+        }
+        .header .month {
+            color: #F5A623;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            margin: 0 0 5px 0;
+        }
+        .header-title { 
+            color: white;
+            font-size: 36px; 
+            font-weight: 700; 
+            margin: 0;
+            line-height: 1.2;
+        }
+        .header .tagline {
+            color: #cccccc;
+            font-size: 16px;
+            margin: 10px 0 0 0;
+        }
+        .header .tagline strong {
+            color: #F5A623;
+        }
+        .content { 
+            padding: 40px; 
+        }
+        .section {
+            border-bottom: 1px solid #e5e5e5;
+            padding: 40px 0;
+        }
+        .section:last-of-type {
+            border-bottom: none;
+        }
+        
+        /* KERNWAARDE LABELS - VVV */
+        .kernwaarde-section {
+            border-left: 4px solid #F5A623;
+            padding-left: 20px;
+            margin-bottom: 30px;
+            background: linear-gradient(to right, rgba(245, 166, 35, 0.04), transparent);
+            padding: 25px 25px 25px 30px;
+            border-radius: 0 8px 8px 0;
+        }
+        .kernwaarde-label {
+            color: #F5A623;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1.8px;
+            font-weight: 700;
+            margin: 0 0 15px 0;
+            display: flex;
+            align-items: center;
+        }
+        .kernwaarde-label .icon {
+            font-size: 22px;
+            margin-right: 10px;
+        }
+        
+        h2 {
+            color: #4A4A4A;
+            font-size: 26px;
+            font-weight: 700;
+            margin: 0 0 20px 0;
+        }
+        h3 {
+            color: #4A4A4A;
+            font-size: 18px;
+            font-weight: 700;
+            margin: 20px 0 10px 0;
+        }
+        p {
+            font-size: 15px;
+            line-height: 1.6;
+            margin: 15px 0;
+            color: #555;
+        }
+        strong {
+            color: #4A4A4A;
+        }
+        
+        /* URGENCY BAR */
+        .urgency-bar {
+            background: linear-gradient(to right, #dc2626, #ef4444);
+            color: white;
+            padding: 12px 20px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 600;
+            margin: -40px -40px 30px -40px;
+        }
+        
+        /* SOCIAL PROOF */
+        .social-proof {
+            background: linear-gradient(to right, rgba(245, 166, 35, 0.08), transparent);
+            border-left: 3px solid #F5A623;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 0 6px 6px 0;
+            font-size: 14px;
+            color: #666;
+        }
+        .social-proof strong {
+            color: #F5A623;
+        }
+        
+        /* STATS GRID */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 25px 0;
+        }
+        .stat-cell {
+            background: linear-gradient(to bottom right, #f8f9fa, #ffffff);
+            border-left: 3px solid #F5A623;
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+        }
+        .stat-number {
+            color: #F5A623;
+            font-size: 32px;
+            font-weight: 700;
+            line-height: 1;
+            margin: 0 0 8px 0;
+        }
+        .stat-label {
+            color: #555;
+            font-size: 14px;
+            line-height: 1.4;
+            margin: 0;
+        }
+        
+        /* TAKEAWAY BOX */
+        .takeaway-box {
+            background: linear-gradient(to bottom right, #f8f9fa, #e5e7eb);
+            border-left: 4px solid #4A4A4A;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .takeaway-box .title {
+            color: #4A4A4A;
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0 0 12px 0;
+        }
+        
+        /* JOB LISTINGS */
+        .job-listing {
+            background-color: #f8f9fa;
+            border-left: 4px solid #F5A623;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 0 8px 8px 0;
+        }
+        .job-listing .title {
+            color: #4A4A4A;
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0 0 8px 0;
+        }
+        .job-listing .description {
+            color: #555;
+            font-size: 14px;
+            margin: 0 0 8px 0;
+        }
+        .job-listing .meta {
+            color: #777;
+            font-size: 13px;
+            margin: 0;
+        }
+        .job-listing .salary {
+            color: #F5A623;
+            font-weight: 600;
+        }
+        .job-listing .hot-badge {
+            display: inline-block;
+            background: #dc2626;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-left: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        /* SALARY TABLE */
+        table.salary-table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 1px solid #e5e5e5;
+            margin: 25px 0;
+        }
+        table.salary-table thead {
+            background-color: #4A4A4A;
+        }
+        table.salary-table th {
+            padding: 15px;
+            text-align: left;
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 700;
+        }
+        table.salary-table th:not(:first-child) {
+            text-align: right;
+        }
+        table.salary-table td {
+            padding: 12px;
+            color: #555;
+            font-size: 14px;
+            border-bottom: 1px solid #e5e5e5;
+        }
+        table.salary-table td:not(:first-child) {
+            text-align: right;
+        }
+        table.salary-table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        table.salary-table tr:last-child td {
+            border-bottom: none;
+        }
+        .trend-up {
+            color: #48BB78;
+            font-weight: 600;
+        }
+        .trend-stable {
+            color: #777;
+        }
+        
+        /* TIP BOX */
+        .tip-box {
+            margin-bottom: 25px;
+        }
+        .tip-box .tip-title {
+            color: #F5A623;
+            font-size: 16px;
+            font-weight: 700;
+            margin: 0 0 10px 0;
+        }
+        .tip-box .case-quote {
+            background: rgba(245, 166, 35, 0.05);
+            border-left: 3px solid #F5A623;
+            padding: 15px;
+            margin: 10px 0;
+            font-style: italic;
+            color: #666;
+        }
+        
+        /* INTERACTIVE ELEMENTS */
+        .reply-trigger {
+            background: linear-gradient(to right, rgba(245, 166, 35, 0.08), transparent);
+            border-left: 3px solid #F5A623;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .reply-trigger .cta-text {
+            color: #4A4A4A;
+            font-size: 16px;
+            font-weight: 600;
+            margin: 0 0 8px 0;
+        }
+        .reply-trigger .instruction {
+            color: #555;
+            font-size: 14px;
+            margin: 0 0 8px 0;
+        }
+        .reply-trigger .scarcity {
+            color: #F5A623;
+            font-size: 13px;
+            font-weight: 600;
+            margin: 0;
+        }
+        
+        /* QUICK WIN CARDS */
+        .quick-wins-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin: 25px 0;
+        }
+        .quick-win-card {
+            background: white;
+            border: 2px solid #e5e5e5;
+            border-left: 4px solid #F5A623;
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+        }
+        .quick-win-card .emoji {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        .quick-win-card .title {
+            color: #4A4A4A;
+            font-size: 16px;
+            font-weight: 700;
+            margin: 0 0 8px 0;
+        }
+        .quick-win-card .description {
+            color: #555;
+            font-size: 14px;
+            line-height: 1.5;
+            margin: 0;
+        }
+        
+        /* SPOTLIGHT SECTION */
+        .spotlight-quote {
+            background: linear-gradient(to bottom right, rgba(245, 166, 35, 0.05), transparent);
+            border-left: 4px solid #F5A623;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+            font-size: 16px;
+            font-style: italic;
+            color: #555;
+        }
+        .spotlight-quote .author {
+            font-style: normal;
+            font-weight: 600;
+            color: #4A4A4A;
+            margin-top: 10px;
+        }
+        
+        /* TREND CARDS */
+        .trend-cards {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin: 25px 0;
+        }
+        .trend-card {
+            background: #f8f9fa;
+            border-left: 4px solid #4A4A4A;
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+        }
+        .trend-card .trend-title {
+            color: #4A4A4A;
+            font-size: 16px;
+            font-weight: 700;
+            margin: 0 0 8px 0;
+        }
+        .trend-card .trend-stat {
+            color: #F5A623;
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0 0 8px 0;
+        }
+        
+        /* AI IMPACT BOX */
+        .ai-impact-box {
+            background: linear-gradient(135deg, #4A4A4A 0%, #2a2a2a 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 8px;
+            margin: 25px 0;
+        }
+        .ai-impact-box h3 {
+            color: #F5A623;
+            margin-top: 0;
+        }
+        .ai-impact-box .stat-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 15px 0;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 6px;
+        }
+        .ai-impact-box .stat-row .label {
+            color: #cccccc;
+        }
+        .ai-impact-box .stat-row .value {
+            color: #F5A623;
+            font-weight: 700;
+        }
+        
+        /* FRAMEWORK BOX */
+        .framework-box {
+            background: white;
+            border: 2px solid #4A4A4A;
+            border-radius: 8px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+        .framework-box .framework-title {
+            color: #4A4A4A;
+            font-size: 20px;
+            font-weight: 700;
+            margin: 0 0 20px 0;
+            text-align: center;
+        }
+        .framework-step {
+            display: flex;
+            margin-bottom: 20px;
+            align-items: flex-start;
+        }
+        .framework-step .step-number {
+            background: #F5A623;
+            color: white;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+            margin-right: 15px;
+        }
+        .framework-step .step-content .step-title {
+            color: #4A4A4A;
+            font-weight: 700;
+            margin: 0 0 5px 0;
+        }
+        .framework-step .step-content .step-description {
+            color: #555;
+            font-size: 14px;
+            margin: 0;
+        }
+        
+        /* RESOURCE GRID */
+        .resource-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 25px 0;
+        }
+        .resource-card {
+            background: #f8f9fa;
+            border-left: 3px solid #F5A623;
+            padding: 15px;
+            border-radius: 0 6px 6px 0;
+        }
+        .resource-card .resource-icon {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+        .resource-card .resource-title {
+            color: #4A4A4A;
+            font-size: 14px;
+            font-weight: 700;
+            margin: 0 0 5px 0;
+        }
+        .resource-card .resource-description {
+            color: #555;
+            font-size: 12px;
+            margin: 0;
+        }
+        
+        /* CTA SECTION */
+        .cta-section {
+            padding: 50px 40px;
+            text-align: center;
+            background: linear-gradient(to bottom right, #f8f9fa, #e5e7eb);
+        }
+        .cta-section h2 {
+            font-size: 28px;
+            margin: 0 0 15px 0;
+        }
+        .cta-section p {
+            font-size: 17px;
+            max-width: 500px;
+            margin: 0 auto 30px;
+        }
+        .cta-button {
+            display: inline-block;
+            background: #F5A623;
+            color: white;
+            padding: 16px 40px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 16px;
+            box-shadow: 0 4px 12px rgba(245, 166, 35, 0.3);
+            transition: all 0.3s;
+        }
+        .cta-button:hover {
+            background: #e89510;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(245, 166, 35, 0.4);
+        }
+        .testimonial {
+            margin-top: 20px;
+            font-style: italic;
+            color: #666;
+            font-size: 15px;
+        }
+        
+        /* FOOTER */
+        .footer { 
+            background: #4A4A4A; 
+            color: white; 
+            padding: 40px; 
+            text-align: center; 
+        }
+        .footer .brand {
+            color: #F5A623;
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0 0 10px 0;
+        }
+        .footer .tagline {
+            font-style: italic;
+            color: #F5A623;
+            margin: 0 0 20px 0;
+            font-size: 14px;
+        }
+        .footer p {
+            font-size: 14px;
+            margin: 8px 0;
+            color: #cccccc;
+        }
+        .footer a {
+            color: #F5A623;
+            text-decoration: none;
+        }
+        .footer a:hover {
+            text-decoration: underline;
+        }
+        .footer .stats-mini {
+            background: rgba(255,255,255,0.05);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        .footer .stats-mini p {
+            margin: 5px 0;
+            font-size: 13px;
+        }
+        .footer .referral-box {
+            background: rgba(245, 166, 35, 0.1);
+            border: 2px solid #F5A623;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 25px 0;
+        }
+        .footer .referral-box p {
+            margin: 5px 0;
+        }
+        .footer .meta {
+            font-size: 12px;
+            color: #777777;
+            margin-top: 20px;
+        }
+        
+        /* MOBILE RESPONSIVE */
+        @media only screen and (max-width: 600px) {
+            .urgency-bar {
+                margin: -40px -25px 30px -25px;
+            }
+            .header {
+                padding: 35px 25px;
+            }
+            .header-title {
+                font-size: 28px;
+            }
+            .content {
+                padding: 30px 25px;
+            }
+            .section {
+                padding: 30px 0;
+            }
+            h2 {
+                font-size: 22px;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            table.salary-table {
+                font-size: 12px;
+            }
+            table.salary-table th,
+            table.salary-table td {
+                padding: 8px;
+            }
+            .resource-grid {
+                grid-template-columns: 1fr;
+            }
+            .cta-section {
+                padding: 40px 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        <!-- HEADER -->
+        <div class="header">
+            <p class="month">OKTOBER 2025</p>
+            <h1 class="header-title">Tech Talent Insights</h1>
+            <p class="tagline">door <strong>Recruitin</strong></p>
+        </div>
+        
+        <!-- CONTENT -->
+        <div class="content">
+            
+            <!-- URGENCY BAR -->
+            <div class="urgency-bar">
+                ⏰ Q4 HIRING SEIZOEN: Hire nu of start 2025 met openstaande vacatures
+            </div>
+            
+            <!-- SECTIE 1: INTRO (ZONDER LABEL) -->
+            <div class="section">
+                <p style="font-size: 17px; color: #555; line-height: 1.6; margin-bottom: 20px;">
+                    <strong>Dag {{Naam}},</strong>
+                </p>
+                <p style="font-size: 17px; color: #555; line-height: 1.6;">
+                    Gisteravond kreeg ik een paniekberichtje van Emma (HR Manager bij een maakindustrie bedrijf in Eindhoven). Ze had net haar Q4 target doorgekregen: <strong>8 nieuwe hires voor het einde van het jaar</strong>.
+                </p>
+                <p style="font-size: 17px; color: #555; line-height: 1.6;">
+                    "Wouter, het is al oktober. Hoe ga ik dit in godsnaam redden?"
+                </p>
+                <p style="font-size: 17px; color: #555; line-height: 1.6;">
+                    Herkenbaar? Oktober is <strong>DE maand</strong> om je 2025 bemanning rond te krijgen. Na november wordt het lastig (feestdagen, budgetten dicht). Laten we kijken hoe jij dit wél gaat halen...
+                </p>
+                
+                <div class="social-proof">
+                    📊 <strong>389 recruiters</strong> lezen deze nieuwsbrief al (+42 sinds vorige maand)
+                </div>
+            </div>
+            
+            <!-- SECTIE 2: Q4 MARKTDATA (MET LABEL: VERDIEPING) -->
+            <div class="section">
+                <div class="kernwaarde-section">
+                    <p class="kernwaarde-label">
+                        <span class="icon">🔍</span> VERDIEPING
+                    </p>
+                    <h2>Q4 Markt: De Cijfers</h2>
+                    <p style="color: #666; margin-bottom: 25px;">
+                        Oktober data is binnen - en het is precies zoals ik dacht: <strong>Q4 is the new Q1</strong> voor recruitment.
+                    </p>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-cell">
+                            <p class="stat-number">+18%</p>
+                            <p class="stat-label">Meer vacatures vs<br>September (Q4 push)</p>
+                        </div>
+                        <div class="stat-cell">
+                            <p class="stat-number">47</p>
+                            <p class="stat-label">Dagen gemiddelde<br>time-to-hire</p>
+                        </div>
+                        <div class="stat-cell">
+                            <p class="stat-number">2.1</p>
+                            <p class="stat-label">Vacatures per<br>kandidaat (was 1.8)</p>
+                        </div>
+                        <div class="stat-cell">
+                            <p class="stat-number">€4.2k</p>
+                            <p class="stat-label">Gemiddelde Q4 bonus<br>(beïnvloedt salaris)</p>
+                        </div>
+                    </div>
+                    
+                    <div class="takeaway-box">
+                        <p class="title">💡 KEY TAKEAWAY OKTOBER:</p>
+                        <p>
+                            Bedrijven pushen <strong>hard</strong> om voor 2025 volledig bemand te zijn. Dit betekent: meer concurrentie, hogere salarissen, en kortere beslissingscycli.
+                        </p>
+                        <p style="margin-top: 10px;">
+                            <strong>Wat dit betekent voor jou:</strong> Je hebt nog ~9 weken tot kerst. Bij 47 dagen time-to-hire moet je <strong>DEZE WEEK</strong> starten om voor december iemand binnen te hebben. Wacht niet op november.
+                        </p>
+                    </div>
+                    
+                    <h3 style="color: #F5A623;">📍 Regionale Hotspots</h3>
+                    <p>Waar zijn de meeste vacatures?</p>
+                    <ul style="color: #555;">
+                        <li><strong>Eindhoven/Brainport:</strong> 142 openstaande tech vacatures (+23% vs sept)</li>
+                        <li><strong>Utrecht:</strong> 89 vacatures (+15%)</li>
+                        <li><strong>Enschede/Twente:</strong> 67 vacatures (+12%)</li>
+                        <li><strong>Arnhem/Nijmegen:</strong> 54 vacatures (+18%)</li>
+                    </ul>
+                    
+                    <div class="reply-trigger">
+                        <p class="cta-text">📥 Download: Q4 Hiring Urgency Calculator</p>
+                        <p class="instruction">Reply <strong>"Q4CALC"</strong> → Excel tool berekent jouw deadline per vacature</p>
+                        <p class="scarcity">[17 mensen downloaden dit al vandaag]</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SECTIE 3: HOT JOBS (ZONDER LABEL) -->
+            <div class="section">
+                <h2 style="border-left: 4px solid #F5A623; padding-left: 15px;">🔥 Meest Urgente Vacatures Oktober</h2>
+                <p style="margin-bottom: 25px; color: #777;">
+                    Deze rollen zijn <strong>kritisch</strong> volgens onze netwerk van 389 recruiters:
+                </p>
+                
+                <div class="job-listing">
+                    <p class="title">1. PLC Programmeur / Engineer <span class="hot-badge">URGENT</span></p>
+                    <p class="description">Siemens TIA Portal, Beckhoff TwinCAT - automatisering industrie</p>
+                    <p class="meta">📍 Eindhoven, Helmond • <span class="salary">€4.200 - €6.000/maand</span></p>
+                    <p style="margin-top: 10px; font-size: 13px; color: #666;">
+                        💬 Gezocht door: ASML, Vanderlande, Philips<br>
+                        ⚠️ <strong>Waarom urgent:</strong> Project deadlines Q1 2026, zonder PLC engineer gaat productie niet door
+                    </p>
+                </div>
+                
+                <div class="job-listing">
+                    <p class="title">2. Maintenance Engineer (E&I) <span class="hot-badge">HOT</span></p>
+                    <p class="description">Elektro + Instrumentatie, voorspellend onderhoud, NanoLab</p>
+                    <p class="meta">📍 Enschede, Hengelo • <span class="salary">€3.800 - €5.200/maand</span></p>
+                    <p style="margin-top: 10px; font-size: 13px; color: #666;">
+                        💬 Gezocht door: Thales, NTS, Demcon
+                    </p>
+                </div>
+                
+                <div class="job-listing">
+                    <p class="title">3. Embedded Software Engineer (C/C++)</p>
+                    <p class="description">Real-time systems, RTOS, IoT devices</p>
+                    <p class="meta">📍 Utrecht, Amersfoort • <span class="salary">€4.500 - €6.500/maand</span></p>
+                    <p style="margin-top: 10px; font-size: 13px; color: #666;">
+                        💬 Nieuwe productlijn Q2 2025 launch - deadline driven
+                    </p>
+                </div>
+                
+                <div class="job-listing">
+                    <p class="title">4. Productie Teamleider (3-ploegen)</p>
+                    <p class="description">Lean manufacturing, continuous improvement, food/pharma</p>
+                    <p class="meta">📍 Veghel, Oss • <span class="salary">€3.600 - €4.800/maand</span></p>
+                </div>
+                
+                <div class="reply-trigger">
+                    <p class="cta-text">💼 Herken je een van deze vacatures bij {{Bedrijfsnaam}}?</p>
+                    <p class="instruction">Reply <strong>"VACATURE-OCT"</strong> en ik stuur je een specifieke sourcing strategie voor die rol</p>
+                    <p class="scarcity">[Gratis consultatie, eerste 30 replies - nog 19 beschikbaar]</p>
+                </div>
+            </div>
+            
+            <!-- SECTIE 4: SALARIS + TIPS (MET LABEL: VAKMANSCHAP) -->
+            <div class="section">
+                <div class="kernwaarde-section">
+                    <p class="kernwaarde-label">
+                        <span class="icon">🛠️</span> VAKMANSCHAP
+                    </p>
+                    <h2>Salaris Reality Check: Oktober 2025</h2>
+                    <p style="color: #666; margin-bottom: 25px;">
+                        Fresh data van <strong>143 plaatsingen</strong> die we deze maand hebben gedaan. Dit is wat kandidaten <strong>écht</strong> accepteren (niet adverteren).
+                    </p>
+                    
+                    <table class="salary-table">
+                        <thead>
+                            <tr>
+                                <th>Functie</th>
+                                <th>Junior</th>
+                                <th>Medior</th>
+                                <th>Senior</th>
+                                <th>Trend</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>PLC Programmeur</td>
+                                <td>€38-48k</td>
+                                <td>€58-78k</td>
+                                <td>€78-98k</td>
+                                <td class="trend-up">↗ +12%</td>
+                            </tr>
+                            <tr>
+                                <td>Embedded Engineer</td>
+                                <td>€40-50k</td>
+                                <td>€60-80k</td>
+                                <td>€80-105k</td>
+                                <td class="trend-up">↗ +10%</td>
+                            </tr>
+                            <tr>
+                                <td>Maintenance (E&I)</td>
+                                <td>€35-45k</td>
+                                <td>€52-68k</td>
+                                <td>€68-88k</td>
+                                <td class="trend-up">↗ +8%</td>
+                            </tr>
+                            <tr>
+                                <td>Productie Teamleider</td>
+                                <td>-</td>
+                                <td>€48-62k</td>
+                                <td>€62-78k</td>
+                                <td class="trend-up">↗ +7%</td>
+                            </tr>
+                            <tr>
+                                <td>Procesoperator</td>
+                                <td>€30-38k</td>
+                                <td>€38-48k</td>
+                                <td>€48-58k</td>
+                                <td class="trend-up">↗ +3%</td>
+                            </tr>
+                            <tr>
+                                <td>Quality Engineer</td>
+                                <td>€36-46k</td>
+                                <td>€52-68k</td>
+                                <td>€68-85k</td>
+                                <td class="trend-up">↗ +6%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <div class="takeaway-box">
+                        <p style="font-size: 14px; margin: 0;">
+                            <strong>⚠️ Q4 Bonus Effect:</strong> Kandidaten krijgen gemiddeld €4.2k Q4 bonus. Dit pusht hun "minimum acceptable salary" omhoog. Hou hier rekening mee in je aanbod.
+                        </p>
+                        <p style="font-size: 14px; margin: 10px 0 0 0;">
+                            💡 <strong>Pro tip:</strong> Bied "Year-end joining bonus" van €2-3k om Q4 bonus verlies te compenseren. Dit verhoogt acceptatie ratio met ~30%.
+                        </p>
+                    </div>
+                    
+                    <h3 style="color: #F5A623; margin-top: 30px;">✅ 3 Tactische Tips voor Q4 Hiring</h3>
+                    
+                    <div class="tip-box">
+                        <p class="tip-title">TIP 1: Fast-Track Decision Process</p>
+                        <p>
+                            Bij 47 dagen time-to-hire heb je géén tijd voor 4 interview rondes. Emma (case hieronder) deed dit:
+                        </p>
+                        <ul style="color: #555; line-height: 1.8;">
+                            <li><strong>Week 1:</strong> Intake call (30 min) + technical assessment (take-home)</li>
+                            <li><strong>Week 2:</strong> On-site gesprek (team + hiring manager, 2 uur totaal)</li>
+                            <li><strong>Week 3:</strong> Referentie checks + aanbod</li>
+                        </ul>
+                        <p style="margin-top: 10px;">
+                            <strong>Resultaat:</strong> 21 dagen time-to-offer (vs 47 dagen gemiddeld)
+                        </p>
+                    </div>
+                    
+                    <div class="tip-box">
+                        <p class="tip-title">TIP 2: Target "Start in 2025" Kandidaten</p>
+                        <p>
+                            Veel kandidaten hebben Q4 bonus lock-in bij huidige werkgever. Focus op:
+                        </p>
+                        <ul style="color: #555;">
+                            <li>Kandidaten met <strong>2-3 maanden opzegtermijn</strong> (kunnen december opzeggen, maart starten)</li>
+                            <li>Afstuderenden (MBO/HBO) die nu stage doen</li>
+                            <li>Mensen met "ready to move" op LinkedIn (actief zoekend)</li>
+                        </ul>
+                        <div class="case-quote">
+                            💬 "Ik bied nu al 'January 2025 start' aan en krijg veel meer respons" - Linda, VDL
+                        </div>
+                    </div>
+                    
+                    <div class="tip-box">
+                        <p class="tip-title">TIP 3: Transparante Salary Ranges in Vacature</p>
+                        <p>
+                            Gebruik bovenstaande tabel! Zet <strong>EXACT</strong> salaris range in je vacaturetekst:
+                        </p>
+                        <div class="case-quote">
+                            "Salaris: €58.000 - €78.000 op basis van ervaring (medior niveau)"
+                        </div>
+                        <p style="margin-top: 10px;">
+                            <strong>Impact:</strong> +40% sollicitaties, -60% "ongeschikte" kandidaten (zelffiltering)
+                        </p>
+                    </div>
+                    
+                    <div class="reply-trigger">
+                        <p class="cta-text">📊 Download: Volledige Salaris Dataset Q4 2025</p>
+                        <p class="instruction">Reply <strong>"SALARIS-OCT"</strong> → Excel met 28 rollen + regio breakdown</p>
+                        <p class="scarcity">[31 recruiters downloaden dit deze week]</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SECTIE 5: QUICK WINS (ZONDER LABEL) -->
+            <div class="section">
+                <h2 style="border-left: 4px solid #F5A623; padding-left: 15px;">⚡ 3 Quick Wins voor Deze Week</h2>
+                <p style="margin-bottom: 25px; color: #777;">
+                    Geen tijd voor grote strategieën? Start hier (elk <strong>&lt;30 min</strong>):
+                </p>
+                
+                <div class="quick-wins-grid">
+                    <div class="quick-win-card">
+                        <div class="emoji">📱</div>
+                        <p class="title">Update je LinkedIn Vacature Posts</p>
+                        <p class="description">
+                            Voeg <strong>"Start januari 2025"</strong> toe aan elke post. Dit verhoogt reach naar kandidaten met Q4 bonus lock-in (veel qualified mensen). Copy-paste: "Ook een januari 2025 start is mogelijk."
+                        </p>
+                    </div>
+                    
+                    <div class="quick-win-card">
+                        <div class="emoji">💰</div>
+                        <p class="title">Check je Salary Range</p>
+                        <p class="description">
+                            Gebruik tabel hierboven. Is jouw range <strong>&lt;10% onder markt?</strong> → Verhoog. Is het &gt;10% onder? → Kandidaten wijzen je af. Reality check: markt is +8% gestegen dit jaar.
+                        </p>
+                    </div>
+                    
+                    <div class="quick-win-card">
+                        <div class="emoji">📧</div>
+                        <p class="title">Re-Engage "Bijna" Kandidaten</p>
+                        <p class="description">
+                            Heb je kandidaten die in Q2/Q3 afhaakten wegens salaris? Mail ze <strong>opnieuw</strong> met updated range. "We hebben ons salaris aangepast naar markt" → 20% response rate.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="social-proof" style="margin-top: 25px;">
+                    ✅ <strong>Emma deed alle 3 quick wins maandag → woensdag 11 nieuwe sollicitaties</strong>
+                </div>
+            </div>
+            
+            <!-- SECTIE 6: COMMUNITY SPOTLIGHT (MET LABEL: VERBINDING) -->
+            <div class="section">
+                <div class="kernwaarde-section">
+                    <p class="kernwaarde-label">
+                        <span class="icon">🤝</span> VERBINDING
+                    </p>
+                    <h2>Succes Story: Emma's 4 Hires in 3 Weken</h2>
+                    <h3>"Van Paniek naar Performance"</h3>
+                    <p style="color: #666; margin-bottom: 20px;">
+                        - Emma Verhoeven, HR Manager @ Maakindustrie (Eindhoven)
+                    </p>
+                    
+                    <p>
+                        Emma had op 1 oktober een target van <strong>8 hires voor Q4</strong>. Ze had 0 kandidaten in pipeline en 47 dagen gemiddelde time-to-hire. Dat zou december betekenen als ze <strong>NU</strong> startte.
+                    </p>
+                    
+                    <div class="spotlight-quote">
+                        "Ik dacht: dit gaat nooit lukken. Maar Wouter zei: 'We gaan niet harder werken, we gaan slimmer werken.'"
+                    </div>
+                    
+                    <h3 style="color: #F5A623;">✨ Wat Emma deed (Week 1-3):</h3>
+                    
+                    <p><strong>Week 1: Fast-Track Setup</strong></p>
+                    <ul style="color: #555; line-height: 1.8;">
+                        <li>Reduceerde interview proces van 4 naar 2 rondes</li>
+                        <li>Zette hiring manager + team in <strong>één</strong> on-site gesprek (2 uur)</li>
+                        <li>Pre-approved salary range met finance (geen wachttijd op aanbod)</li>
+                    </ul>
+                    
+                    <p style="margin-top: 20px;"><strong>Week 2: Smart Targeting</strong></p>
+                    <ul style="color: #555; line-height: 1.8;">
+                        <li>Voegde "Start januari 2025 mogelijk" toe aan alle vacatures</li>
+                        <li>Targetde MBO-afstudeerders (3 maanden beschikbaar, hongerig om te leren)</li>
+                        <li>Re-engaged 23 "oude" kandidaten met nieuwe salary range</li>
+                    </ul>
+                    
+                    <p style="margin-top: 20px;"><strong>Week 3: Execution</strong></p>
+                    <ul style="color: #555; line-height: 1.8;">
+                        <li>Van 23 re-engaged kandidaten → 7 interviews → 4 offers → <strong>4 acceptaties</strong></li>
+                        <li>Gemiddelde time-to-hire: <strong>18 dagen</strong> (vs 47 normaal)</li>
+                    </ul>
+                    
+                    <div class="takeaway-box">
+                        <p class="title">📈 Emma's Resultaten na 3 weken:</p>
+                        <p style="margin: 10px 0 0 0;">
+                            ✅ <strong>4 hires gedaan</strong> (50% van Q4 target)<br>
+                            ✅ <strong>8 kandidaten in pipeline</strong> voor resterende 4 posities<br>
+                            ✅ <strong>18 dagen time-to-hire</strong> (62% sneller dan normaal)<br>
+                            ✅ <strong>€0 extra budget</strong> (geen agency fees, pure process optimalisatie)
+                        </p>
+                    </div>
+                    
+                    <div class="spotlight-quote" style="margin-top: 25px;">
+                        "Ik ga mijn Q4 target halen. En dat leek 3 weken geleden nog onmogelijk." - Emma
+                    </div>
+                    
+                    <div class="reply-trigger">
+                        <p class="cta-text">💡 Wil je Emma's exacte proces?</p>
+                        <p class="instruction">Reply <strong>"EMMA-PROCES"</strong> → Ik stuur je haar interview flowchart + email templates</p>
+                        <p class="scarcity">[Limited: eerste 25 replies krijgen bonus "Candidate Re-engagement Script"]</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SECTIE 7: INDUSTRY TRENDS (ZONDER LABEL) -->
+            <div class="section">
+                <h2 style="border-left: 4px solid #F5A623; padding-left: 15px;">📰 Industry Trends: Wat Je Moet Weten</h2>
+                <p style="margin-bottom: 25px; color: #777;">
+                    3 trends die <strong>direct</strong> impact hebben op jouw recruitment:
+                </p>
+                
+                <div class="trend-cards">
+                    <div class="trend-card">
+                        <p class="trend-title">🏭 Reshoring Effect: +32% Productie Vacatures</p>
+                        <p class="trend-stat">+32%</p>
+                        <p style="color: #555; font-size: 14px;">
+                            Nederlandse bedrijven halen productie terug uit Azië. ASML, Philips, VDL verhogen productiecapaciteit in NL. Dit betekent: <strong>meer technische rollen, minder business development</strong>.
+                        </p>
+                        <p style="margin-top: 10px; color: #777; font-size: 13px;">
+                            💡 <strong>Actie:</strong> Focus op operator, maintenance, en engineering rollen.
+                        </p>
+                    </div>
+                    
+                    <div class="trend-card">
+                        <p class="trend-title">🎓 MBO Tekort: -18% Technische Afstudeerders</p>
+                        <p class="trend-stat">-18%</p>
+                        <p style="color: #555; font-size: 14px;">
+                            Minder studenten kiezen technische MBO. Tegelijk neemt vraag naar technici toe. Dit creëert <strong>structureel tekort</strong> voor komende 5-10 jaar.
+                        </p>
+                        <p style="margin-top: 10px; color: #777; font-size: 13px;">
+                            💡 <strong>Actie:</strong> Investeer in employer branding op ROC scholen. Start stage programma's.
+                        </p>
+                    </div>
+                    
+                    <div class="trend-card">
+                        <p class="trend-title">🤖 AI in Manufacturing: Nieuwe Skills Nodig</p>
+                        <p class="trend-stat">+124%</p>
+                        <p style="color: #555; font-size: 14px;">
+                            Vacatures noemen nu "AI", "machine learning", of "predictive maintenance" (+124% vs 2024). Traditional maintenance engineers moeten upskilled worden.
+                        </p>
+                        <p style="margin-top: 10px; color: #777; font-size: 13px;">
+                            💡 <strong>Actie:</strong> Zie sectie hieronder voor diepere AI analyse.
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SECTIE 8: AI IMPACT (MET LABEL: VERDIEPING) -->
+            <div class="section">
+                <div class="kernwaarde-section">
+                    <p class="kernwaarde-label">
+                        <span class="icon">🔍</span> VERDIEPING
+                    </p>
+                    <h2>Deep Dive: AI's Impact op Tech Recruitment</h2>
+                    <p style="color: #666; margin-bottom: 25px;">
+                        Iedereen heeft het over AI in recruitment. Maar <strong>wat werkt écht?</strong> Ik heb 89 recruiters gevraagd. Hier is de data.
+                    </p>
+                    
+                    <div class="ai-impact-box">
+                        <h3>🤖 AI Tool Adoption by Recruiters (Oktober 2025)</h3>
+                        
+                        <div class="stat-row">
+                            <span class="label">ChatGPT/Claude voor job descriptions</span>
+                            <span class="value">67%</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="label">AI-powered sourcing tools (LinkedIn, SeekOut)</span>
+                            <span class="value">43%</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="label">Resume screening automation</span>
+                            <span class="value">38%</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="label">Chatbots voor candidate pre-screening</span>
+                            <span class="value">22%</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="label">Video interview AI analysis</span>
+                            <span class="value">12%</span>
+                        </div>
+                    </div>
+                    
+                    <h3 style="color: #F5A623; margin-top: 30px;">💡 Wat Werkt (en wat niet)</h3>
+                    
+                    <p><strong style="color: #48BB78;">✅ WAT WERKT:</strong></p>
+                    <ul style="color: #555; line-height: 1.8;">
+                        <li><strong>ChatGPT/Claude voor vacatureteksten:</strong> 67% gebruikt dit. Besparing: ~45 min per vacature. Quality: 8.2/10 gemiddeld.</li>
+                        <li><strong>LinkedIn Boolean search met AI:</strong> 43% gebruikt dit. Claude/ChatGPT helpt met complexe search strings. Besparing: 2-3 uur per week.</li>
+                        <li><strong>Email templates genereren:</strong> 89% zegt "AI schrijft betere sourcing emails dan ik". Higher response rates (18% vs 12%).</li>
+                    </ul>
+                    
+                    <p style="margin-top: 20px;"><strong style="color: #dc2626;">❌ WAT NIET WERKT:</strong></p>
+                    <ul style="color: #555; line-height: 1.8;">
+                        <li><strong>Fully automated screening:</strong> 71% zegt "AI mist nuance". Te veel false negatives (goede kandidaten gereject).</li>
+                        <li><strong>Video interview AI:</strong> Kandidaten vinden het "creepy". Alleen 12% adoption. Hoge drop-off rate.</li>
+                        <li><strong>Chatbots voor complex tech rollen:</strong> Werkt wel voor operator/production, niet voor engineering (vragen te complex).</li>
+                    </ul>
+                    
+                    <div class="takeaway-box" style="margin-top: 25px;">
+                        <p class="title">🎯 Recruitin's AI Recommendation:</p>
+                        <p style="margin: 10px 0 0 0;">
+                            <strong>Gebruik AI voor:</strong> Content generation (vacatures, emails, LinkedIn posts), research (Boolean search), admin (meeting notes, follow-ups).
+                        </p>
+                        <p style="margin: 10px 0 0 0;">
+                            <strong>Gebruik GEEN AI voor:</strong> Finale screening, candidate assessment, salary negotiation (menselijke touch cruciaal).
+                        </p>
+                    </div>
+                    
+                    <div class="reply-trigger">
+                        <p class="cta-text">🤖 Wil je onze AI prompt library?</p>
+                        <p class="instruction">Reply <strong>"AI-PROMPTS"</strong> → 15 proven prompts voor recruitment (vacatures, sourcing, emails)</p>
+                        <p class="scarcity">[Gratis, normaal €29 - nog 41 downloads beschikbaar]</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- SECTIE 9: TOOLS & RESOURCES (ZONDER LABEL) -->
+            <div class="section">
+                <h2 style="border-left: 4px solid #F5A623; padding-left: 15px;">🛠️ Q4 Recruitment Toolkit</h2>
+                <p style="margin-bottom: 25px; color: #777;">
+                    Tools die {{Naam}} en andere recruiters <strong>deze maand</strong> gebruiken:
+                </p>
+                
+                <div class="resource-grid">
+                    <div class="resource-card">
+                        <div class="resource-icon">📊</div>
+                        <p class="resource-title">Time-to-Hire Calculator</p>
+                        <p class="resource-description">Bereken jouw deadline per vacature (Excel)</p>
+                    </div>
+                    
+                    <div class="resource-card">
+                        <div class="resource-icon">💰</div>
+                        <p class="resource-title">Salaris Benchmark Tool</p>
+                        <p class="resource-description">28 rollen, all-in data Q4 2025 (Excel)</p>
+                    </div>
+                    
+                    <div class="resource-card">
+                        <div class="resource-icon">📧</div>
+                        <p class="resource-title">Email Template Pack</p>
+                        <p class="resource-description">15 proven templates (sourcing, follow-up)</p>
+                    </div>
+                    
+                    <div class="resource-card">
+                        <div class="resource-icon">🤖</div>
+                        <p class="resource-title">AI Prompt Library</p>
+                        <p class="resource-description">ChatGPT/Claude prompts voor recruitment</p>
+                    </div>
+                    
+                    <div class="resource-card">
+                        <div class="resource-icon">📋</div>
+                        <p class="resource-title">Interview Scorecard</p>
+                        <p class="resource-description">Structured interview template (Word)</p>
+                    </div>
+                    
+                    <div class="resource-card">
+                        <div class="resource-icon">📈</div>
+                        <p class="resource-title">Recruitment Dashboard</p>
+                        <p class="resource-description">Track KPIs real-time (Google Sheets)</p>
+                    </div>
+                </div>
+                
+                <div class="reply-trigger">
+                    <p class="cta-text">💼 Download: Complete Q4 Toolkit (€127 waarde)</p>
+                    <p class="instruction">Reply <strong>"TOOLKIT-Q4"</strong> → Alle 6 resources in één zip</p>
+                    <p class="scarcity">[🎁 Gratis voor nieuwsbrief lezers - nog 53 downloads over]</p>
+                </div>
+            </div>
+            
+            <!-- SECTIE 10: ADVANCED TACTIEK (MET LABEL: VAKMANSCHAP) -->
+            <div class="section">
+                <div class="kernwaarde-section">
+                    <p class="kernwaarde-label">
+                        <span class="icon">🛠️</span> VAKMANSCHAP
+                    </p>
+                    <h2>Advanced: Het "3-Wave Sourcing" Framework</h2>
+                    <p style="color: #666; margin-bottom: 25px;">
+                        Dit is het framework dat Emma gebruikte om 4 hires te doen in 3 weken. <strong>Proven in 127 plaatsingen</strong> dit jaar.
+                    </p>
+                    
+                    <div class="framework-box">
+                        <p class="framework-title">🌊 3-WAVE SOURCING METHODOLOGY</p>
+                        
+                        <div class="framework-step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <p class="step-title">WAVE 1: Re-Engage Existing Pipeline (Week 1)</p>
+                                <p class="step-description">
+                                    <strong>Target:</strong> Kandidaten die je in Q2/Q3 sprak maar niet hired (wrong timing, salaris mismatch, etc).<br>
+                                    <strong>Actie:</strong> Email ze met "We hebben onze range aangepast + we bieden nu januari start".<br>
+                                    <strong>Expected yield:</strong> 20-25% response rate, 40% interview rate.<br>
+                                    <strong>Timeline:</strong> 7 dagen tot eerste interviews.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="framework-step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <p class="step-title">WAVE 2: Active Job Seekers (Week 1-2)</p>
+                                <p class="step-description">
+                                    <strong>Target:</strong> LinkedIn "Open to Work" + recent profile updates.<br>
+                                    <strong>Actie:</strong> Boolean search: <code>title:(Engineer OR Technician) location:Netherlands "Open to work"</code><br>
+                                    <strong>Expected yield:</strong> 15-18% response rate.<br>
+                                    <strong>Timeline:</strong> 10-14 dagen tot interviews.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="framework-step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <p class="step-title">WAVE 3: Passive Candidates (Week 2-4)</p>
+                                <p class="step-description">
+                                    <strong>Target:</strong> Employed people met juiste skills, niet actief zoekend.<br>
+                                    <strong>Actie:</strong> Personalized outreach, focus op "what's in it for them" (salary, growth, tech stack).<br>
+                                    <strong>Expected yield:</strong> 8-12% response rate (maar hogere kwaliteit).<br>
+                                    <strong>Timeline:</strong> 21-28 dagen tot interviews.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3 style="color: #F5A623; margin-top: 30px;">📊 Waarom Dit Werkt: De Cijfers</h3>
+                    
+                    <p>Bij een target van <strong>4 hires</strong> in Q4, dit is de funnel:</p>
+                    
+                    <table class="salary-table" style="margin-top: 20px;">
+                        <thead>
+                            <tr>
+                                <th>Wave</th>
+                                <th>Contacted</th>
+                                <th>Response</th>
+                                <th>Interviews</th>
+                                <th>Offers</th>
+                                <th>Hires</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Wave 1 (Re-engage)</td>
+                                <td style="text-align: right;">50</td>
+                                <td style="text-align: right;">12 (24%)</td>
+                                <td style="text-align: right;">5</td>
+                                <td style="text-align: right;">3</td>
+                                <td style="text-align: right;"><strong>2</strong></td>
+                            </tr>
+                            <tr>
+                                <td>Wave 2 (Active)</td>
+                                <td style="text-align: right;">80</td>
+                                <td style="text-align: right;">14 (18%)</td>
+                                <td style="text-align: right;">6</td>
+                                <td style="text-align: right;">3</td>
+                                <td style="text-align: right;"><strong>2</strong></td>
+                            </tr>
+                            <tr>
+                                <td>Wave 3 (Passive)</td>
+                                <td style="text-align: right;">100</td>
+                                <td style="text-align: right;">10 (10%)</td>
+                                <td style="text-align: right;">4</td>
+                                <td style="text-align: right;">2</td>
+                                <td style="text-align: right;"><strong>1</strong></td>
+                            </tr>
+                            <tr style="background-color: #f5f5f5; font-weight: 700;">
+                                <td><strong>TOTAAL</strong></td>
+                                <td style="text-align: right;"><strong>230</strong></td>
+                                <td style="text-align: right;"><strong>36</strong></td>
+                                <td style="text-align: right;"><strong>15</strong></td>
+                                <td style="text-align: right;"><strong>8</strong></td>
+                                <td style="text-align: right;"><strong>5</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <div class="takeaway-box" style="margin-top: 25px;">
+                        <p class="title">💡 Key Learning:</p>
+                        <p style="margin: 0;">
+                            <strong>Wave 1 is fastest</strong> (7 dagen) en heeft hoogste conversion.<br>
+                            <strong>Wave 2 is volume</strong> (meeste kandidaten).<br>
+                            <strong>Wave 3 is kwaliteit</strong> (beste candidates, maar langzaam).
+                        </p>
+                        <p style="margin: 10px 0 0 0;">
+                            Voor Q4 urgency: Start met Wave 1+2 parallel, voeg Wave 3 toe als je pipeline nog niet vol is.
+                        </p>
+                    </div>
+                    
+                    <div class="reply-trigger">
+                        <p class="cta-text">📥 Download: 3-Wave Sourcing Playbook</p>
+                        <p class="instruction">Reply <strong>"3WAVE"</strong> → Complete guide met email scripts, Boolean strings, timing templates</p>
+                        <p class="scarcity">[Limited release: Eerste 40 replies - nog 28 beschikbaar]</p>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+        
+        <!-- CTA SECTION -->
+        <div class="cta-section">
+            <h2>The Right People, Right Now</h2>
+            <p>
+                <strong>{{Naam}}</strong>, klaar om jouw Q4 target te halen zoals Emma?
+            </p>
+            <p style="margin-bottom: 30px;">
+                <strong style="color: #F5A623;">Recruitin</strong> helpt je data-driven talent vinden. Geen verkooppraatje - gewoon koffie en sparren over jouw specifieke Q4 uitdaging.
+            </p>
+            <a href="mailto:artsrecruitin@gmail.com?subject=Q4%20Hiring%20Gesprek%20via%20Nieuwsbrief%20Oktober&body=Hoi%20Recruitin%20team,%0D%0A%0D%0AIk%20wil%20graag%20sparren%20over%20mijn%20Q4%20hiring%20targets.%0D%0A%0D%0ABedrijf:%20{{Bedrijfsnaam}}%0D%0AContactpersoon:%20{{Naam}}%0D%0AEmail:%20{{Email}}%0D%0AQ4%20Target:%20[aantal]%20hires%0D%0A%0D%0AGroet," class="cta-button">
+                Start Q4 Gesprek via Email
+            </a>
+            <p style="margin-top: 20px; color: #777; font-size: 15px;">
+                Of bel direct: <a href="tel:0614314593" style="color: #F5A623; text-decoration: none; font-weight: 600;">06-14314593</a>
+            </p>
+            <p class="testimonial">
+                💬 "Emma's succes is niet uniek - dit kan jij ook" - Wouter, Recruitin
+            </p>
+            
+            <div style="margin-top: 40px; padding: 25px; background: white; border-radius: 8px; border: 2px solid #F5A623;">
+                <p style="margin: 0; font-size: 16px; font-weight: 600; color: #4A4A4A;">
+                    🎁 <strong>BONUS:</strong> Eerste 20 gesprekken krijgen gratis "Q4 Hiring Urgency Audit" (€199 waarde)
+                </p>
+                <p style="margin: 10px 0 0 0; font-size: 14px; color: #777;">
+                    We analyseren jouw huidige pipeline + geven concrete acties voor Q4 succes
+                </p>
+            </div>
+        </div>
+        
+        <!-- FOOTER -->
+        <div class="footer">
+            <p class="brand">recruitin</p>
+            <p class="tagline">the right people, right now</p>
+            
+            <!-- Newsletter Stats -->
+            <div class="stats-mini">
+                <p><strong>📊 Oktober nieuwsbrief performance:</strong></p>
+                <p>• 389 lezers (+42 vs september)</p>
+                <p>• 44% open rate (vs 21% industrie avg)</p>
+                <p>• 11% reply rate (+3% vs vorige maand)</p>
+                <p>• 87 downloads van tools deze maand</p>
+            </div>
+            
+            <p>
+                Data-driven recruitment voor de technische en industriële sector<br>
+                Midden-Oost en Zuid Nederland
+            </p>
+            
+            <p style="margin-top: 20px;">
+                <a href="mailto:artsrecruitin@gmail.com">Email</a> • 
+                <a href="tel:0614314593">06-14314593</a> • 
+                <a href="https://www.recruitin.nl">Website</a>
+            </p>
+            
+            <!-- Referral Box -->
+            <div class="referral-box">
+                <p style="font-weight: 600; margin-bottom: 10px;">💌 Ken je iemand die dit wil ontvangen?</p>
+                <p>Forward deze email → zij schrijven in via recruitin.nl/nieuwsbrief</p>
+                <p style="color: #F5A623; font-weight: 600;">🎁 Jij krijgt: Complete Recruitment Toolkit (€127 waarde)</p>
+                <p style="font-size: 13px; color: #cccccc; margin-top: 10px;">[Na 3 succesvolle referrals ontvang je automatisch de toolkit]</p>
+            </div>
+            
+            <p class="meta">
+                Je ontvangt deze email als <strong>{{Email}}</strong> voor <strong>{{Bedrijfsnaam}}</strong><br>
+                Ingeschreven op: {{Datum}}<br><br>
+                <a href="https://form.jotform.com/252784819546068?email={{Email}}">Uitschrijven</a> • 
+                <a href="https://www.recruitin.nl/privacy">Privacy</a> • 
+                <a href="mailto:artsrecruitin@gmail.com?subject=Update%20Voorkeuren">Update voorkeuren</a><br><br>
+                Recruitin B.V. | KvK: [nummer] | Noord-Brabant, Nederland<br><br>
+                Powered by ❤️ en data uit Noord-Brabant<br><br>
+                <em style="color: #999; font-size: 11px;">
+                    Gemaakt met: VVV (Verdieping, Verbinding, Vakmanschap) - De 3 kernwaarden die elke nieuwsbrief drijven
+                </em>
+            </p>
+        </div>
+        
+    </div>
+</body>
+</html>
