@@ -1,0 +1,22 @@
+Recruiter Name,Email,Bureau,Week,Nieuwe Kandidaten,Matches Gemaakt,Matches Hired,Matches Rejected,Success Ratio %,Time to Hire Days,Time to Reject Days,Kandidaten Stale >7d,Matches Nieuw >3d,Matches Gesprekken >7d,Matches Zonder Voorstel,Interviews Feedback Open,Website Kandidaten,Online Applicaties,Direct Toegevoegd,Actieve Vacatures,Pipeline Nieuw %,Pipeline Selectie %,Pipeline Gesprekken %,Pipeline Health Score,Status,Last Sent,Notes
+Warts,warts@recruitin.nl,JDJ - J. de jonge,Week 41,15,17,4,25,13.79,15.69,2.54,8,12,5,3,2,15,0,15,6,80,8,8,6.5,Active,,Test recruiter - data from screenshots
+Remco Wijk,remco@recruitin.nl,JDJ - J. de jonge,Week 41,12,14,3,18,14.29,14.2,2.1,5,8,3,2,1,10,2,12,4,75,10,10,7.0,Active,,Estimated realistic data
+
+NOTES:
+- Success Ratio % = (Matches Hired / (Matches Hired + Matches Rejected)) × 100
+- Pipeline Health Score = 10 - (Nieuw% penalty) - (Gesprekken delay penalty)
+  - Ideal: Nieuw 40%, Selectie 30%, Gesprekken 20%, Rest 10%
+  - Current team: Nieuw 80% (bad!), Selectie 8%, Gesprekken 8%
+- Kandidaten Stale >7d = Candidates with no activity logged in >7 days
+- Matches Nieuw >3d = Matches stuck in "Nieuw" stage for >3 days
+- Matches Gesprekken >7d = Matches in "Gesprekken" stage for >7 days (BOTTLENECK!)
+- Time to Hire = Average days from match created to hired (team avg: 15.69 days)
+- Time to Reject = Average days from match created to rejected (team avg: 2.54 days)
+
+DATA SOURCES (from Carerix):
+1. Dashboard tiles: Nieuwe kandidaten, Matches, Placements
+2. Performance metrics: Success ratio, Time-to-hire, Time-to-reject
+3. Match funnel: Stage distribution percentages
+4. Candidate/Match filters: Stale items, Zonder voorstel, Feedback open
+5. Source breakdown: Website, Online, Direct
+6. Active vacancies: Count per recruiter

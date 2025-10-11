@@ -1,0 +1,21 @@
+Subject: 🗓️ Vrijdag Check: Update je Carerix kandidaten
+
+Hi {{RecruiterName}},
+
+Reminder voor het weekend:
+
+📊 JE HUIDIGE STATUS:
+• Openstaande kandidaten: {{OpenstaandeKandidaten}}
+• Kandidaten >7 dagen geen update: {{KandidatenStale}}
+
+✅ ACTIE: 
+Update kandidaat statussen in Carerix voor maandag
+
+💡 TIP VAN DE WEEK:
+Stuur een kort bericht naar kandidaten die je al >7 dagen niet hebt gesproken - houdt ze warm en toont betrokkenheid.
+
+Fijn weekend!
+
+---
+Deze reminder krijg je elke vrijdag om 09:00.
+Vragen? Reply op deze mail.

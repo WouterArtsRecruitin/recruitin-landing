@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kosmos Visualisatie | Recruitin</title>
+    <title>Globular Cluster | Recruitin</title>
     <script src="https://cdn.jsdelivr.net/npm/three@0.144.0/build/three.min.js"></script>
     <style>
         * {
@@ -106,12 +106,12 @@
 </head>
 <body>
     <div id="container">
-        <div class="loading" id="loading">Laden van de kosmos...</div>
+        <div class="loading" id="loading">Laden van de sterrenhoop...</div>
         
         <div class="ui-overlay welcome-text" id="welcomeText" style="display: none;">
             <div class="symbol">✦</div>
-            <div>Welkom bij de Kosmos</div>
-            <div class="subtitle">Drag om te verkennen • Scroll om te zoomen</div>
+            <div>Globular Cluster</div>
+            <div class="subtitle">Een sferische sterrenhoop • Drag om te verkennen • Scroll om te zoomen</div>
         </div>
 
         <div class="ui-overlay status-indicator" id="statusIndicator" style="display: none;">
@@ -120,12 +120,12 @@
         </div>
 
         <div class="ui-overlay star-count" id="starCount" style="display: none;">
-            15.000 sterren • 8 typen
+            75.000 sterren • Realistische cluster
         </div>
     </div>
 
     <script>
-        class CosmosVisualization {
+        class GlobularClusterVisualization {
             constructor() {
                 this.container = document.getElementById('container');
                 this.scene = null;
@@ -136,195 +136,151 @@
                 this.isDragging = false;
                 this.lastMousePos = { x: 0, y: 0 };
                 this.autoRotate = true;
-                this.rotationSpeed = 0.0002;
+                this.rotationSpeed = 0.00015; // Slower for dramatic effect
                 
                 this.init();
             }
 
-            // Fibonacci sphere algorithm
-            fibonacciSphere(samples, radius) {
+            // Globular cluster distribution - realistic physics based
+            generateGlobularCluster(totalStars, coreRadius, haloRadius) {
                 const points = [];
-                const phi = Math.PI * (3 - Math.sqrt(5));
-                
-                for (let i = 0; i < samples; i++) {
-                    const y = 1 - (i / (samples - 1)) * 2;
-                    const radiusAtY = Math.sqrt(1 - y * y);
-                    const theta = phi * i;
+                const coreStars = Math.floor(totalStars * 0.3); // 30% in dense core
+                const haloStars = totalStars - coreStars; // 70% in halo
+
+                // Generate core stars - very dense
+                for (let i = 0; i < coreStars; i++) {
+                    const r = Math.pow(Math.random(), 0.3) * coreRadius; // Concentrated distribution
+                    const theta = Math.random() * Math.PI * 2;
+                    const phi = Math.acos(2 * Math.random() - 1);
                     
-                    const x = Math.cos(theta) * radiusAtY;
-                    const z = Math.sin(theta) * radiusAtY;
+                    const x = r * Math.sin(phi) * Math.cos(theta);
+                    const y = r * Math.sin(phi) * Math.sin(theta);
+                    const z = r * Math.cos(phi);
                     
-                    const jitter = 0.05;
-                    const finalRadius = radius * (1 + (Math.random() - 0.5) * jitter);
-                    
-                    points.push({
-                        x: x * finalRadius,
-                        y: y * finalRadius,
-                        z: z * finalRadius
-                    });
+                    points.push({ x, y, z, region: 'core', distanceFromCenter: r });
                 }
-                
+
+                // Generate halo stars - distributed outward
+                for (let i = 0; i < haloStars; i++) {
+                    const r = coreRadius + Math.pow(Math.random(), 0.8) * (haloRadius - coreRadius);
+                    const theta = Math.random() * Math.PI * 2;
+                    const phi = Math.acos(2 * Math.random() - 1);
+                    
+                    const x = r * Math.sin(phi) * Math.cos(theta);
+                    const y = r * Math.sin(phi) * Math.sin(theta);
+                    const z = r * Math.cos(phi);
+                    
+                    points.push({ x, y, z, region: 'halo', distanceFromCenter: r });
+                }
+
                 return points;
             }
 
             generateStarCatalog() {
                 const stars = [];
-                const baseRadius = 18;
-                const positions = this.fibonacciSphere(15000, baseRadius);
+                const coreRadius = 8;
+                const haloRadius = 25;
+                const positions = this.generateGlobularCluster(75000, coreRadius, haloRadius);
                 
                 positions.forEach((pos) => {
-                    const distance = Math.sqrt(pos.x ** 2 + pos.y ** 2 + pos.z ** 2);
+                    const distanceRatio = pos.distanceFromCenter / haloRadius;
                     
+                    // Realistic color and size based on distance and stellar evolution
+                    let color, size, starType, brightness;
                     const random = Math.random();
-                    const powerLaw = Math.pow(random, 3.0); // Slightly more extreme distribution
                     
-                    let size, starType, shapeType;
-                    
-                    if (powerLaw < 0.70) {
-                        // 70% Brown & Red Dwarfs - smallest but visible
-                        size = 0.02 + Math.random() * 0.03; // 0.02-0.05
-                        starType = Math.random() < 0.3 ? 'brownDwarf' : 'redDwarf';
-                        shapeType = 'dot';
-                    } else if (powerLaw < 0.85) {
-                        // 15% Sun-like stars (G-type)
-                        size = 0.06 + Math.random() * 0.04; // 0.06-0.10
-                        starType = 'sunLike';
-                        shapeType = 'dot';
-                    } else if (powerLaw < 0.92) {
-                        // 7% Hot stars (A,F-type) - white/blue-white
-                        size = 0.08 + Math.random() * 0.04; // 0.08-0.12
-                        starType = 'hotStar';
-                        shapeType = Math.random() < 0.7 ? 'round' : 'dot';
-                    } else if (powerLaw < 0.96) {
-                        // 4% Giant stars (K-type) - orange giants
-                        size = 0.10 + Math.random() * 0.06; // 0.10-0.16
-                        starType = 'giant';
-                        shapeType = Math.random() < 0.8 ? 'round' : 'cross';
-                    } else if (powerLaw < 0.988) {
-                        // 2.8% Blue giants (B-type) - very hot and bright
-                        size = 0.12 + Math.random() * 0.08; // 0.12-0.20
-                        starType = 'blueGiant';
-                        shapeType = Math.random() < 0.6 ? 'cross' : 'round';
-                    } else if (powerLaw < 0.996) {
-                        // 0.8% Supergiants - massive red/blue
-                        size = 0.16 + Math.random() * 0.14; // 0.16-0.30
-                        starType = 'supergiant';
-                        shapeType = Math.random() < 0.5 ? 'cross' : 'round';
-                    } else if (powerLaw < 0.999) {
-                        // 0.3% Pulsars - rapidly spinning neutron stars
-                        size = 0.08 + Math.random() * 0.04; // 0.08-0.12
-                        starType = 'pulsar';
-                        shapeType = 'cross';
+                    // Core region - older, redder stars (Population II)
+                    if (pos.region === 'core') {
+                        if (random < 0.6) {
+                            // Red giants - evolved old stars
+                            color = this.getClusterColor('redGiant', Math.random() * 0.3 - 0.15);
+                            size = 0.08 + Math.random() * 0.12; // 0.08-0.20
+                            starType = 'redGiant';
+                            brightness = 1.2 + Math.random() * 0.4; // Very bright
+                        } else if (random < 0.85) {
+                            // Main sequence - sun-like but older
+                            color = this.getClusterColor('mainSequence', Math.random() * 0.2 - 0.1);
+                            size = 0.04 + Math.random() * 0.06; // 0.04-0.10
+                            starType = 'mainSequence';
+                            brightness = 0.8 + Math.random() * 0.3;
+                        } else {
+                            // Blue stragglers - rare rejuvenated stars
+                            color = this.getClusterColor('blueStragglers', Math.random() * 0.2 - 0.1);
+                            size = 0.06 + Math.random() * 0.08; // 0.06-0.14
+                            starType = 'blueStragglers';
+                            brightness = 1.0 + Math.random() * 0.5;
+                        }
                     } else {
-                        // 0.1% Binary systems - two stars orbiting
-                        size = 0.10 + Math.random() * 0.08; // 0.10-0.18
-                        starType = 'binary';
-                        shapeType = 'round';
+                        // Halo region - mix of evolved and main sequence
+                        if (random < 0.4) {
+                            // Orange/yellow giants
+                            color = this.getClusterColor('orangeGiant', Math.random() * 0.25 - 0.125);
+                            size = 0.06 + Math.random() * 0.10; // 0.06-0.16
+                            starType = 'orangeGiant';
+                            brightness = 0.9 + Math.random() * 0.4;
+                        } else if (random < 0.75) {
+                            // Main sequence stars
+                            color = this.getClusterColor('mainSequence', Math.random() * 0.2 - 0.1);
+                            size = 0.03 + Math.random() * 0.05; // 0.03-0.08
+                            starType = 'mainSequence';
+                            brightness = 0.6 + Math.random() * 0.3;
+                        } else if (random < 0.9) {
+                            // White dwarfs - end stage
+                            color = this.getClusterColor('whiteDwarf', Math.random() * 0.15 - 0.075);
+                            size = 0.02 + Math.random() * 0.03; // 0.02-0.05
+                            starType = 'whiteDwarf';
+                            brightness = 0.4 + Math.random() * 0.2;
+                        } else {
+                            // Rare bright stars
+                            color = this.getClusterColor('brightStar', Math.random() * 0.2 - 0.1);
+                            size = 0.08 + Math.random() * 0.10; // 0.08-0.18
+                            starType = 'brightStar';
+                            brightness = 1.3 + Math.random() * 0.5;
+                        }
                     }
                     
-                    // Realistic colors based on stellar classification
-                    let color;
-                    const temp = Math.random() * 0.3 - 0.15; // Temperature variation
+                    // Adjust brightness based on distance (atmospheric perspective)
+                    brightness *= (1.2 - distanceRatio * 0.4); // Dimmer at edges
+                    brightness = Math.max(0.1, Math.min(1.8, brightness));
                     
-                    switch(starType) {
-                        case 'brownDwarf':
-                            // Very cool, deep red-brown
-                            color = new THREE.Color(0.4 + temp, 0.15 + temp * 0.5, 0.1 + temp * 0.3);
-                            break;
-                        case 'redDwarf':
-                            // M-class: Cool red stars
-                            color = new THREE.Color(0.8 + temp, 0.3 + temp * 0.5, 0.2 + temp * 0.3);
-                            break;
-                        case 'sunLike':
-                            // G-class: Yellow like our Sun
-                            color = new THREE.Color(1.0 + temp * 0.1, 0.9 + temp * 0.1, 0.7 + temp * 0.2);
-                            break;
-                        case 'hotStar':
-                            // A/F-class: White to blue-white
-                            color = new THREE.Color(0.9 + temp * 0.1, 0.95 + temp * 0.1, 1.0);
-                            break;
-                        case 'giant':
-                            // K-class: Orange giants
-                            color = new THREE.Color(1.0, 0.6 + temp * 0.2, 0.3 + temp * 0.3);
-                            break;
-                        case 'blueGiant':
-                            // B-class: Hot blue giants
-                            color = new THREE.Color(0.6 + temp * 0.2, 0.7 + temp * 0.2, 1.0);
-                            break;
-                        case 'supergiant':
-                            // Mix of red and blue supergiants
-                            if (Math.random() < 0.6) {
-                                // Red supergiant
-                                color = new THREE.Color(1.0, 0.4 + temp * 0.2, 0.2 + temp * 0.2);
-                            } else {
-                                // Blue supergiant
-                                color = new THREE.Color(0.5 + temp * 0.2, 0.6 + temp * 0.2, 1.0);
-                            }
-                            break;
-                        case 'pulsar':
-                            // Pulsars - intense white with blue tint
-                            color = new THREE.Color(0.9 + temp * 0.1, 0.9 + temp * 0.1, 1.0);
-                            break;
-                        case 'binary':
-                            // Binary systems - mix of colors
-                            const binaryType = Math.random();
-                            if (binaryType < 0.4) {
-                                color = new THREE.Color(1.0, 0.8 + temp * 0.1, 0.6 + temp * 0.2); // Yellow-orange
-                            } else if (binaryType < 0.8) {
-                                color = new THREE.Color(0.9 + temp * 0.1, 0.9 + temp * 0.1, 1.0); // White-blue
-                            } else {
-                                color = new THREE.Color(0.8 + temp, 0.4 + temp * 0.5, 0.3 + temp * 0.3); // Red
-                            }
-                            break;
-                        default:
-                            color = new THREE.Color(1.0, 1.0, 1.0);
-                    }
-                    
-                    const centerDistance = distance / baseRadius;
-                    let brightness = 0.35 + (1 - centerDistance) * 0.45;
-                    
-                    // Adjust brightness based on star type
-                    switch(starType) {
-                        case 'brownDwarf':
-                            brightness *= 0.3; // Very dim
-                            break;
-                        case 'redDwarf':
-                            brightness *= 0.6; // Dim but visible
-                            break;
-                        case 'sunLike':
-                            brightness *= 0.8; // Moderate brightness
-                            break;
-                        case 'hotStar':
-                            brightness *= 1.0; // Bright
-                            break;
-                        case 'giant':
-                            brightness *= 1.2; // Very bright
-                            break;
-                        case 'blueGiant':
-                            brightness *= 1.4; // Extremely bright
-                            break;
-                        case 'supergiant':
-                            brightness *= 1.6; // Incredibly bright
-                            break;
-                        case 'pulsar':
-                            brightness *= 1.3; // Very bright and focused
-                            break;
-                        case 'binary':
-                            brightness *= 1.1; // Combined light of two stars
-                            break;
+                    // Shape based on brightness and type
+                    let shapeType = 'dot';
+                    if (brightness > 1.2 && ['redGiant', 'blueStragglers', 'brightStar'].includes(starType)) {
+                        shapeType = Math.random() < 0.7 ? 'round' : 'cross';
+                    } else if (brightness > 0.9) {
+                        shapeType = Math.random() < 0.8 ? 'dot' : 'round';
                     }
                     
                     stars.push({
                         position: pos,
                         color: color,
                         size: size,
-                        brightness: Math.min(0.85, brightness),
+                        brightness: brightness,
                         starType: starType,
-                        shapeType: shapeType
+                        shapeType: shapeType,
+                        region: pos.region
                     });
                 });
                 
                 return stars;
+            }
+
+            getClusterColor(type, variation) {
+                const colors = {
+                    redGiant: [1.0, 0.6, 0.3],      // Orange-red giants
+                    mainSequence: [1.0, 0.9, 0.7],  // Yellow-white main sequence
+                    blueStragglers: [0.8, 0.9, 1.0], // Blue stragglers
+                    orangeGiant: [1.0, 0.7, 0.4],   // Orange giants
+                    whiteDwarf: [0.95, 0.95, 1.0],  // White dwarfs
+                    brightStar: [0.9, 0.95, 1.0]    // Bright white stars
+                };
+                
+                const baseColor = colors[type] || [1.0, 1.0, 1.0];
+                return new THREE.Color(
+                    Math.max(0, Math.min(1, baseColor[0] + variation)),
+                    Math.max(0, Math.min(1, baseColor[1] + variation * 0.8)),
+                    Math.max(0, Math.min(1, baseColor[2] + variation * 0.6))
+                );
             }
 
             createTexture(type) {
@@ -333,68 +289,73 @@
                 
                 switch(type) {
                     case 'tiny':
-                        canvas.width = 6;
-                        canvas.height = 6;
-                        const tinyGrad = ctx.createRadialGradient(3, 3, 0, 3, 3, 3);
+                        canvas.width = 8;
+                        canvas.height = 8;
+                        const tinyGrad = ctx.createRadialGradient(4, 4, 0, 4, 4, 4);
                         tinyGrad.addColorStop(0, 'rgba(255, 255, 255, 1)');
                         tinyGrad.addColorStop(0.6, 'rgba(255, 255, 255, 0.8)');
                         tinyGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
                         ctx.fillStyle = tinyGrad;
-                        ctx.fillRect(0, 0, 6, 6);
+                        ctx.fillRect(0, 0, 8, 8);
                         break;
                         
                     case 'medium':
-                        canvas.width = 12;
-                        canvas.height = 12;
-                        const medGrad = ctx.createRadialGradient(6, 6, 0, 6, 6, 6);
+                        canvas.width = 16;
+                        canvas.height = 16;
+                        const medGrad = ctx.createRadialGradient(8, 8, 0, 8, 8, 8);
                         medGrad.addColorStop(0, 'rgba(255, 255, 255, 1)');
                         medGrad.addColorStop(0.4, 'rgba(255, 255, 255, 0.9)');
-                        medGrad.addColorStop(0.7, 'rgba(255, 255, 255, 0.3)');
+                        medGrad.addColorStop(0.7, 'rgba(255, 255, 255, 0.4)');
                         medGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
                         ctx.fillStyle = medGrad;
-                        ctx.fillRect(0, 0, 12, 12);
+                        ctx.fillRect(0, 0, 16, 16);
                         break;
                         
                     case 'brightRound':
-                        canvas.width = 24;
-                        canvas.height = 24;
-                        const brightGrad = ctx.createRadialGradient(12, 12, 0, 12, 12, 12);
+                        canvas.width = 32;
+                        canvas.height = 32;
+                        const brightGrad = ctx.createRadialGradient(16, 16, 0, 16, 16, 16);
                         brightGrad.addColorStop(0, 'rgba(255, 255, 255, 1)');
-                        brightGrad.addColorStop(0.3, 'rgba(255, 255, 255, 0.9)');
-                        brightGrad.addColorStop(0.6, 'rgba(255, 255, 255, 0.3)');
+                        brightGrad.addColorStop(0.3, 'rgba(255, 255, 255, 0.95)');
+                        brightGrad.addColorStop(0.6, 'rgba(255, 255, 255, 0.5)');
+                        brightGrad.addColorStop(0.8, 'rgba(255, 255, 255, 0.2)');
                         brightGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
                         ctx.fillStyle = brightGrad;
-                        ctx.fillRect(0, 0, 24, 24);
+                        ctx.fillRect(0, 0, 32, 32);
                         break;
                         
                     case 'brightCross':
-                        canvas.width = 24;
-                        canvas.height = 24;
-                        const center = 12;
+                        canvas.width = 32;
+                        canvas.height = 32;
+                        const center = 16;
                         
-                        // Horizontal beam
-                        const horizGrad = ctx.createLinearGradient(0, center, 24, center);
+                        // Horizontal diffraction spike
+                        const horizGrad = ctx.createLinearGradient(0, center, 32, center);
                         horizGrad.addColorStop(0, 'rgba(255, 255, 255, 0)');
+                        horizGrad.addColorStop(0.1, 'rgba(255, 255, 255, 0.3)');
                         horizGrad.addColorStop(0.5, 'rgba(255, 255, 255, 1)');
+                        horizGrad.addColorStop(0.9, 'rgba(255, 255, 255, 0.3)');
                         horizGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
                         ctx.fillStyle = horizGrad;
-                        ctx.fillRect(0, center - 1, 24, 2);
+                        ctx.fillRect(0, center - 1.5, 32, 3);
                         
-                        // Vertical beam
-                        const vertGrad = ctx.createLinearGradient(center, 0, center, 24);
+                        // Vertical diffraction spike
+                        const vertGrad = ctx.createLinearGradient(center, 0, center, 32);
                         vertGrad.addColorStop(0, 'rgba(255, 255, 255, 0)');
+                        vertGrad.addColorStop(0.1, 'rgba(255, 255, 255, 0.3)');
                         vertGrad.addColorStop(0.5, 'rgba(255, 255, 255, 1)');
+                        vertGrad.addColorStop(0.9, 'rgba(255, 255, 255, 0.3)');
                         vertGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
                         ctx.fillStyle = vertGrad;
-                        ctx.fillRect(center - 1, 0, 2, 24);
+                        ctx.fillRect(center - 1.5, 0, 3, 32);
                         
-                        // Center glow
-                        const centerGrad = ctx.createRadialGradient(center, center, 0, center, center, 6);
+                        // Central bright core
+                        const centerGrad = ctx.createRadialGradient(center, center, 0, center, center, 8);
                         centerGrad.addColorStop(0, 'rgba(255, 255, 255, 1)');
-                        centerGrad.addColorStop(0.6, 'rgba(255, 255, 255, 0.5)');
+                        centerGrad.addColorStop(0.5, 'rgba(255, 255, 255, 0.8)');
                         centerGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
                         ctx.fillStyle = centerGrad;
-                        ctx.fillRect(center - 6, center - 6, 12, 12);
+                        ctx.fillRect(center - 8, center - 8, 16, 16);
                         break;
                 }
                 
@@ -437,7 +398,7 @@
                             vColor = color;
                             vAlpha = alpha;
                             vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
-                            gl_PointSize = size * ${basePointSize.toFixed(1)} * (300.0 / -mvPosition.z);
+                            gl_PointSize = size * ${basePointSize.toFixed(1)} * (400.0 / -mvPosition.z);
                             gl_Position = projectionMatrix * mvPosition;
                         }
                     `,
@@ -449,13 +410,13 @@
                         void main() {
                             vec4 texColor = texture2D(pointTexture, gl_PointCoord);
                             float alpha = texColor.a * vAlpha;
-                            if (alpha < 0.12) discard;
-                            gl_FragColor = vec4(vColor, alpha);
+                            if (alpha < 0.08) discard;
+                            gl_FragColor = vec4(vColor * vAlpha, alpha);
                         }
                     `,
                     transparent: true,
                     depthWrite: false,
-                    blending: THREE.NormalBlending
+                    blending: THREE.AdditiveBlending // More realistic glow
                 });
 
                 return new THREE.Points(geometry, material);
@@ -464,16 +425,16 @@
             init() {
                 // Setup scene
                 this.scene = new THREE.Scene();
-                this.scene.background = new THREE.Color(0x000000);
+                this.scene.background = new THREE.Color(0x000006); // Very dark blue-black
 
                 // Setup camera
                 this.camera = new THREE.PerspectiveCamera(
-                    60,
+                    45, // Narrower FOV for more dramatic effect
                     window.innerWidth / window.innerHeight,
                     0.1,
                     1000
                 );
-                this.camera.position.set(0, 0, 50);
+                this.camera.position.set(0, 0, 60);
                 this.camera.lookAt(0, 0, 0);
 
                 // Setup renderer
@@ -487,6 +448,7 @@
 
                 // Generate star catalog
                 const starCatalog = this.generateStarCatalog();
+                console.log(`Generated ${starCatalog.length} stars`);
 
                 // Create textures
                 const textures = {
@@ -496,40 +458,23 @@
                     brightCross: this.createTexture('brightCross')
                 };
 
-                // Separate stars by type and shape
+                // Separate stars by shape and size for optimal rendering
                 const starGroups = {
-                    brownDwarf: starCatalog.filter(s => s.starType === 'brownDwarf'),
-                    redDwarf: starCatalog.filter(s => s.starType === 'redDwarf'),
-                    sunLike: starCatalog.filter(s => s.starType === 'sunLike'),
-                    hotStar: starCatalog.filter(s => s.starType === 'hotStar' && s.shapeType === 'dot'),
-                    hotStarRound: starCatalog.filter(s => s.starType === 'hotStar' && s.shapeType === 'round'),
-                    giant: starCatalog.filter(s => s.starType === 'giant' && s.shapeType === 'round'),
-                    giantCross: starCatalog.filter(s => s.starType === 'giant' && s.shapeType === 'cross'),
-                    blueGiant: starCatalog.filter(s => s.starType === 'blueGiant' && s.shapeType === 'round'),
-                    blueGiantCross: starCatalog.filter(s => s.starType === 'blueGiant' && s.shapeType === 'cross'),
-                    supergiant: starCatalog.filter(s => s.starType === 'supergiant' && s.shapeType === 'round'),
-                    supergiantCross: starCatalog.filter(s => s.starType === 'supergiant' && s.shapeType === 'cross'),
-                    pulsar: starCatalog.filter(s => s.starType === 'pulsar'),
-                    binary: starCatalog.filter(s => s.starType === 'binary')
+                    tiny: starCatalog.filter(s => s.shapeType === 'dot' && s.size < 0.06),
+                    medium: starCatalog.filter(s => s.shapeType === 'dot' && s.size >= 0.06),
+                    round: starCatalog.filter(s => s.shapeType === 'round'),
+                    cross: starCatalog.filter(s => s.shapeType === 'cross')
                 };
 
-                // Create star systems with appropriate sizes
+                // Create optimized star systems
                 const systems = [
-                    this.createStarSystem(starGroups.brownDwarf, textures.tiny, 8),       // Very small
-                    this.createStarSystem(starGroups.redDwarf, textures.tiny, 12),       // Small
-                    this.createStarSystem(starGroups.sunLike, textures.medium, 16),      // Medium
-                    this.createStarSystem(starGroups.hotStar, textures.medium, 18),      // Medium-bright
-                    this.createStarSystem(starGroups.hotStarRound, textures.brightRound, 22), // Bright
-                    this.createStarSystem(starGroups.giant, textures.brightRound, 26),   // Large
-                    this.createStarSystem(starGroups.giantCross, textures.brightCross, 26), // Large cross
-                    this.createStarSystem(starGroups.blueGiant, textures.brightRound, 32), // Very large
-                    this.createStarSystem(starGroups.blueGiantCross, textures.brightCross, 32), // Very large cross
-                    this.createStarSystem(starGroups.supergiant, textures.brightRound, 40), // Massive
-                    this.createStarSystem(starGroups.supergiantCross, textures.brightCross, 40), // Massive cross
-                    this.createStarSystem(starGroups.pulsar, textures.brightCross, 24),  // Pulsing cross
-                    this.createStarSystem(starGroups.binary, textures.brightRound, 28)   // Binary system
+                    this.createStarSystem(starGroups.tiny, textures.tiny, 12),
+                    this.createStarSystem(starGroups.medium, textures.medium, 18),
+                    this.createStarSystem(starGroups.round, textures.brightRound, 28),
+                    this.createStarSystem(starGroups.cross, textures.brightCross, 35)
                 ].filter(s => s);
 
+                console.log(`Created ${systems.length} star systems`);
                 systems.forEach(system => this.scene.add(system));
                 this.starSystems = systems;
 
@@ -584,7 +529,10 @@
                 // Wheel event
                 this.container.addEventListener('wheel', (e) => {
                     e.preventDefault();
-                    this.camera.position.z = Math.max(35, Math.min(80, this.camera.position.z + e.deltaY * 0.05));
+                    const zoomSpeed = 0.08;
+                    const minDistance = 20;
+                    const maxDistance = 120;
+                    this.camera.position.z = Math.max(minDistance, Math.min(maxDistance, this.camera.position.z + e.deltaY * zoomSpeed));
                 });
 
                 // Resize event
@@ -601,7 +549,7 @@
                 if (this.autoRotate && !this.isDragging) {
                     this.starSystems.forEach(system => {
                         system.rotation.y += this.rotationSpeed;
-                        system.rotation.x += this.rotationSpeed * 0.3;
+                        system.rotation.x += this.rotationSpeed * 0.2;
                     });
                 }
                 
@@ -638,10 +586,10 @@
             }
             
             try {
-                new CosmosVisualization();
+                new GlobularClusterVisualization();
             } catch (error) {
-                console.error('Cosmos initialization error:', error);
-                document.getElementById('loading').innerHTML = 'Fout bij het laden van de kosmos.<br><small>Probeer de pagina te vernieuwen.</small>';
+                console.error('Cluster initialization error:', error);
+                document.getElementById('loading').innerHTML = 'Fout bij het laden van de sterrenhoop.<br><small>Probeer de pagina te vernieuwen.</small>';
             }
         });
     </script>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 0; background-color: #f5f5f5;">
+    
+    <!-- OUTER CONTAINER -->
+    <div style="background-color: #ffffff; margin: 20px auto; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+        
+        <!-- HEADER WITH LOGO -->
+        <div style="background: linear-gradient(135deg, #4a4a4a 0%, #5a5a5a 100%); padding: 30px 20px; text-align: center;">
+            <div style="margin-bottom: 15px;">
+                <!-- Logo - replace with hosted image URL -->
+                <img src="https://your-domain.com/logo_recruitin.png" alt="Recruitin" style="max-width: 250px; height: auto;" />
+            </div>
+            <h1 style="margin: 10px 0 0 0; color: #ffffff; font-size: 24px; font-weight: 600;">
+                🗓️ Vrijdag Pipeline Check
+            </h1>
+            <p style="margin: 8px 0 0 0; color: #f39c12; font-size: 14px; font-weight: 500;">
+                Week {{WeekNummer}} • {{Datum}}
+            </p>
+        </div>
+        
+        <!-- CONTENT AREA -->
+        <div style="padding: 30px 20px;">
+            
+            <p style="font-size: 16px; margin-bottom: 20px;">Hi <strong style="color: #4a4a4a;">{{RecruiterName}}</strong>,</p>
+            
+            <p style="font-size: 16px; margin-bottom: 25px; color: #666;">Tijd voor je wekelijkse Carerix update! Hier is wat aandacht nodig:</p>
+            
+            <!-- DEZE WEEK OVERZICHT -->
+            <div style="background-color: #fafafa; border-left: 4px solid #f39c12; padding: 20px; margin: 25px 0; border-radius: 4px;">
+                <h3 style="margin-top: 0; color: #4a4a4a; font-size: 18px;">📊 Deze Week</h3>
+                <table style="width: 100%; font-size: 15px;">
+                    <tr>
+                        <td style="padding: 10px 0; color: #666;">
+                            <strong>Nieuwe kandidaten:</strong>
+                        </td>
+                        <td style="text-align: right; padding: 10px 0;">
+                            <span style="font-size: 24px; font-weight: bold; color: #f39c12;">{{NieuweKandidaten}}</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px 0; color: #666; border-top: 1px solid #e0e0e0;">
+                            <strong>Matches gemaakt:</strong>
+                        </td>
+                        <td style="text-align: right; padding: 10px 0; border-top: 1px solid #e0e0e0;">
+                            <span style="font-size: 24px; font-weight: bold; color: #4a4a4a;">{{MatchesGemaakt}}</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 10px 0; color: #666; border-top: 1px solid #e0e0e0;">
+                            <strong>Placements:</strong>
+                        </td>
+                        <td style="text-align: right; padding: 10px 0; border-top: 1px solid #e0e0e0;">
+                            <span style="font-size: 24px; font-weight: bold; color: #27ae60;">{{Placements}}</span>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            
+            <!-- ACTIE NODIG -->
+            <div style="background-color: #fff5e6; border-left: 4px solid #f39c12; padding: 20px; margin: 25px 0; border-radius: 4px;">
+                <h3 style="margin-top: 0; color: #4a4a4a; font-size: 18px;">⚠️ Actie Nodig</h3>
+                <ul style="margin: 10px 0; padding-left: 20px; font-size: 15px; line-height: 2; color: #666;">
+                    <li>
+                        <strong style="color: #e74c3c; font-size: 18px;">{{KandidatenStale}}</strong> 
+                        <span style="color: #666;">kandidaten >7 dagen geen update</span>
+                    </li>
+                    <li>
+                        <strong style="color: #f39c12; font-size: 18px;">{{MatchesNieuwStale}}</strong> 
+                        <span style="color: #666;">matches in "Nieuw" >3 dagen</span>
+                    </li>
+                    <li>
+                        <strong style="color: #e67e22; font-size: 18px;">{{MatchesGesprekkenStale}}</strong> 
+                        <span style="color: #666;">matches in "Gesprekken" >7 dagen</span>
+                    </li>
+                </ul>
+            </div>
+            
+            <!-- TODO LIST -->
+            <div style="background-color: #e8f5e9; border-left: 4px solid #27ae60; padding: 20px; margin: 25px 0; border-radius: 4px;">
+                <h3 style="margin-top: 0; color: #27ae60; font-size: 18px;">✅ Voor Maandag 09:00</h3>
+                <ol style="margin: 10px 0; padding-left: 25px; font-size: 15px; line-height: 2; color: #2d3436;">
+                    <li>Update <strong>{{KandidatenStale}} kandidaten</strong> die >7 dagen stil staan</li>
+                    <li>Verplaats <strong>{{MatchesNieuwStale}} matches</strong> van Nieuw naar Selectie</li>
+                    <li>Log feedback voor <strong>{{MatchesGesprekkenStale}} gesprekken</strong></li>
+                    <li>Stuur voorstellen voor <strong>{{MatchesZonderVoorstel}} matches</strong></li>
+                </ol>
+            </div>
+            
+            <!-- TIP VAN DE WEEK -->
+            <div style="background-color: #fafafa; padding: 18px; margin: 25px 0; border-radius: 4px; border: 2px dashed #f39c12;">
+                <p style="margin: 0 0 10px 0; font-size: 16px; color: #4a4a4a;">
+                    <strong>💡 Tip van de week:</strong>
+                </p>
+                <p style="margin: 0; font-size: 15px; color: #666; line-height: 1.6;">
+                    {{TipVanDeWeek}}
+                </p>
+            </div>
+            
+            <!-- QUICK ACTIONS -->
+            <div style="margin: 30px 0;">
+                <h3 style="margin-top: 0; margin-bottom: 15px; font-size: 16px; color: #4a4a4a;">⚡ Quick Actions</h3>
+                <table style="width: 100%; border-collapse: separate; border-spacing: 0 8px;">
+                    <tr>
+                        <td style="padding: 0;">
+                            <a href="{{CarerixLinkKandidatenStale}}" style="display: inline-block; width: 100%; padding: 12px 20px; background-color: #f39c12; color: #ffffff; text-decoration: none; border-radius: 4px; font-size: 14px; font-weight: 600; text-align: center;">
+                                📋 Kandidaten >7d ({{KandidatenStale}})
+                            </a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 0;">
+                            <a href="{{CarerixLinkNieuwStale}}" style="display: inline-block; width: 100%; padding: 12px 20px; background-color: #4a4a4a; color: #ffffff; text-decoration: none; border-radius: 4px; font-size: 14px; font-weight: 600; text-align: center;">
+                                🟡 Matches Nieuw >3d ({{MatchesNieuwStale}})
+                            </a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 0;">
+                            <a href="{{CarerixLinkGesprekkenStale}}" style="display: inline-block; width: 100%; padding: 12px 20px; background-color: #e67e22; color: #ffffff; text-decoration: none; border-radius: 4px; font-size: 14px; font-weight: 600; text-align: center;">
+                                💬 Gesprekken >7d ({{MatchesGesprekkenStale}})
+                            </a>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            
+            <!-- SOURCE BREAKDOWN -->
+            <div style="background-color: #fafafa; padding: 18px; margin: 25px 0; border-radius: 4px;">
+                <h3 style="margin-top: 0; margin-bottom: 15px; font-size: 15px; color: #4a4a4a;">📈 Bronnen Deze Maand</h3>
+                <table style="width: 100%; font-size: 14px;">
+                    <tr>
+                        <td style="padding: 8px 0; color: #666; width: 35%;">Eigen website</td>
+                        <td style="padding: 8px 0; width: 45%;">
+                            <div style="background: #e0e0e0; height: 8px; border-radius: 4px; overflow: hidden;">
+                                <div style="background: #f39c12; width: {{WebsitePercent}}%; height: 100%;"></div>
+                            </div>
+                        </td>
+                        <td style="text-align: right; padding: 8px 0; font-weight: bold; color: #4a4a4a;">{{WebsiteKandidaten}}</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px 0; color: #666;">Online applicaties</td>
+                        <td style="padding: 8px 0;">
+                            <div style="background: #e0e0e0; height: 8px; border-radius: 4px; overflow: hidden;">
+                                <div style="background: #27ae60; width: {{OnlinePercent}}%; height: 100%;"></div>
+                            </div>
+                        </td>
+                        <td style="text-align: right; padding: 8px 0; font-weight: bold; color: #4a4a4a;">{{OnlineApplicaties}}</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px 0; color: #666;">Direct toegevoegd</td>
+                        <td style="padding: 8px 0;">
+                            <div style="background: #e0e0e0; height: 8px; border-radius: 4px; overflow: hidden;">
+                                <div style="background: #4a4a4a; width: {{DirectPercent}}%; height: 100%;"></div>
+                            </div>
+                        </td>
+                        <td style="text-align: right; padding: 8px 0; font-weight: bold; color: #4a4a4a;">{{DirectToegevoegd}}</td>
+                    </tr>
+                </table>
+            </div>
+            
+            <!-- CLOSING -->
+            <div style="text-align: center; margin: 35px 0 25px 0; padding-top: 25px; border-top: 2px solid #f0f0f0;">
+                <p style="font-size: 20px; margin: 0 0 8px 0; color: #4a4a4a;">Fijn weekend! 🎉</p>
+                <p style="font-size: 14px; color: #999; margin: 0;">
+                    <em>the right people, right now</em>
+                </p>
+            </div>
+            
+        </div>
+        
+        <!-- FOOTER -->
+        <div style="background-color: #4a4a4a; padding: 20px; text-align: center;">
+            <p style="font-size: 13px; color: #f39c12; margin: 0 0 8px 0; font-weight: 600;">
+                Recruitin Weekly Reminder
+            </p>
+            <p style="font-size: 12px; color: #cccccc; margin: 0; line-height: 1.6;">
+                Deze reminder krijg je elke vrijdag om 09:00<br>
+                Vragen? Reply op deze mail of ping <strong style="color: #f39c12;">@arts</strong> op Slack
+            </p>
+            <div style="margin-top: 15px;">
+                <a href="{{FeedbackLink}}" style="display: inline-block; padding: 8px 16px; background-color: #f39c12; color: #ffffff; text-decoration: none; border-radius: 4px; font-size: 12px; font-weight: 600;">
+                    📝 Verbeter deze reminder
+                </a>
+            </div>
+        </div>
+        
+    </div>
+    
+</body>
+</html>

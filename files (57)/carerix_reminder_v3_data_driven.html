@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px;">
+    
+    <!-- HEADER -->
+    <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 25px; margin-bottom: 25px; border-radius: 8px; text-align: center;">
+        <h2 style="margin: 0; font-size: 24px;">🗓️ Vrijdag Pipeline Check</h2>
+        <p style="margin: 5px 0 0 0; opacity: 0.9; font-size: 14px;">Week {{WeekNummer}} • {{Datum}}</p>
+    </div>
+    
+    <p style="font-size: 16px;">Hi <strong>{{RecruiterName}}</strong>,</p>
+    
+    <p style="font-size: 16px;">Jouw wekelijkse Carerix update met <strong>actionable insights</strong>:</p>
+    
+    <!-- PERFORMANCE SCORECARD -->
+    <div style="background-color: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0; border: 2px solid #e9ecef;">
+        <h3 style="margin-top: 0; color: #495057; font-size: 18px;">📊 Performance Scorecard</h3>
+        <table style="width: 100%; font-size: 15px;">
+            <tr>
+                <td style="padding: 10px 0; border-bottom: 1px solid #dee2e6;">
+                    <strong>Success Ratio:</strong>
+                </td>
+                <td style="text-align: right; padding: 10px 0; border-bottom: 1px solid #dee2e6;">
+                    <span style="font-size: 20px; font-weight: bold; color: {{SuccessRatioColor}};">{{SuccessRatio}}%</span>
+                    <span style="font-size: 12px; color: #6c757d;">{{SuccessRatioBenchmark}}</span>
+                </td>
+            </tr>
+            <tr>
+                <td style="padding: 10px 0; border-bottom: 1px solid #dee2e6;">
+                    <strong>Time to Hire:</strong>
+                </td>
+                <td style="text-align: right; padding: 10px 0; border-bottom: 1px solid #dee2e6;">
+                    <span style="font-size: 20px; font-weight: bold; color: {{TimeToHireColor}};">{{TimeToHire}} dagen</span>
+                    <span style="font-size: 12px; color: #6c757d;">{{TimeToHireBenchmark}}</span>
+                </td>
+            </tr>
+            <tr>
+                <td style="padding: 10px 0;">
+                    <strong>Placements MTD:</strong>
+                </td>
+                <td style="text-align: right; padding: 10px 0;">
+                    <span style="font-size: 20px; font-weight: bold; color: {{PlacementsColor}};">{{Placements}}</span>
+                    <span style="font-size: 12px; color: #6c757d;"> / {{PlacementTarget}} target</span>
+                </td>
+            </tr>
+        </table>
+    </div>
+    
+    <!-- DEZE WEEK ACTIVITEIT -->
+    <div style="background-color: #e7f3ff; padding: 20px; border-radius: 8px; margin: 20px 0;">
+        <h3 style="margin-top: 0; color: #0066cc;">📈 Deze Week Activiteit</h3>
+        <table style="width: 100%; font-size: 15px;">
+            <tr>
+                <td style="padding: 8px 0;">
+                    <strong>Nieuwe kandidaten:</strong>
+                </td>
+                <td style="text-align: right; font-size: 18px; font-weight: bold; color: #0066cc;">
+                    {{NieuweKandidaten}}
+                </td>
+            </tr>
+            <tr>
+                <td style="padding: 8px 0;">
+                    <strong>Matches gemaakt:</strong>
+                </td>
+                <td style="text-align: right; font-size: 18px; font-weight: bold; color: #28a745;">
+                    {{MatchesGemaakt}}
+                </td>
+            </tr>
+            <tr>
+                <td style="padding: 8px 0;">
+                    <strong>Matches hired:</strong>
+                </td>
+                <td style="text-align: right; font-size: 18px; font-weight: bold; color: #28a745;">
+                    {{MatchesHired}}
+                </td>
+            </tr>
+            <tr>
+                <td style="padding: 8px 0;">
+                    <strong>Matches rejected:</strong>
+                </td>
+                <td style="text-align: right; font-size: 18px; font-weight: bold; color: #dc3545;">
+                    {{MatchesRejected}}
+                </td>
+            </tr>
+        </table>
+    </div>
+    
+    <!-- BOTTLENECK ALERT (Conditionally shown if issues) -->
+    {{#if HasBottlenecks}}
+    <div style="background-color: #fff3cd; border-left: 4px solid #ff6b6b; padding: 20px; margin: 20px 0; border-radius: 4px;">
+        <h3 style="margin-top: 0; color: #856404; font-size: 18px;">🚨 Bottleneck Alert</h3>
+        <div style="background-color: #fff; padding: 15px; border-radius: 4px; margin: 10px 0;">
+            <p style="margin: 0 0 10px 0; font-size: 15px;"><strong>Gesprekken Stage:</strong></p>
+            <ul style="margin: 5px 0; padding-left: 20px; font-size: 14px; line-height: 1.8;">
+                <li><strong style="color: #d63031;">{{GesprekkenMatches}} matches</strong> in Gesprekken stage >7 dagen</li>
+                <li>Gemiddelde duur: <strong>{{GesprekkenAvgDays}} dagen</strong> (team avg: 14.34 dagen)</li>
+                <li>Impact: <strong>94% van time-to-hire</strong></li>
+            </ul>
+            <p style="margin: 15px 0 5px 0; font-size: 14px; color: #495057;"><strong>💡 Actie:</strong></p>
+            <p style="margin: 0; font-size: 14px; color: #495057;">Log feedback direct na elk gesprek. Schedule follow-up binnen 48u.</p>
+        </div>
+    </div>
+    {{/if}}
+    
+    <!-- ACTIE NODIG (Critical Items) -->
+    <div style="background-color: #fee; border-left: 4px solid #dc3545; padding: 20px; margin: 20px 0; border-radius: 4px;">
+        <h3 style="margin-top: 0; color: #721c24; font-size: 18px;">⚠️ Actie Vereist (Prioriteit)</h3>
+        <div style="background-color: #fff; padding: 15px; border-radius: 4px;">
+            <table style="width: 100%; font-size: 15px; line-height: 1.8;">
+                <tr>
+                    <td style="padding: 8px 0; border-bottom: 1px solid #dee2e6;">
+                        <strong>🔴 Hoog Prioriteit:</strong>
+                    </td>
+                    <td style="text-align: right; padding: 8px 0; border-bottom: 1px solid #dee2e6;">
+                        <strong style="font-size: 18px; color: #dc3545;">{{HighPriorityCount}}</strong>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2" style="padding: 8px 0; font-size: 14px; color: #6c757d;">
+                        <ul style="margin: 5px 0; padding-left: 20px;">
+                            <li>Matches in Gesprekken >7 dagen: <strong>{{GesprekkenStale}}</strong></li>
+                            <li>Matches in Nieuw >3 dagen: <strong>{{NieuwStale}}</strong></li>
+                            <li>Kandidaten geen update >7 dagen: <strong>{{KandidatenStale}}</strong></li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="padding: 8px 0; border-bottom: 1px solid #dee2e6;">
+                        <strong>🟡 Medium Prioriteit:</strong>
+                    </td>
+                    <td style="text-align: right; padding: 8px 0; border-bottom: 1px solid #dee2e6;">
+                        <strong style="font-size: 18px; color: #ffc107;">{{MediumPriorityCount}}</strong>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2" style="padding: 8px 0; font-size: 14px; color: #6c757d;">
+                        <ul style="margin: 5px 0; padding-left: 20px;">
+                            <li>Matches zonder voorstel: <strong>{{MatchesZonderVoorstel}}</strong></li>
+                            <li>Interviews feedback uitstaand: <strong>{{InterviewsFeedbackOpen}}</strong></li>
+                        </ul>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
+    
+    <!-- TODO LIST (Actionable) -->
+    <div style="background-color: #d4edda; border-left: 4px solid #28a745; padding: 20px; margin: 20px 0; border-radius: 4px;">
+        <h3 style="margin-top: 0; color: #155724; font-size: 18px;">✅ Voor Maandag 09:00</h3>
+        <ol style="font-size: 15px; line-height: 2; margin: 10px 0; padding-left: 25px; color: #155724;">
+            <li><strong>Gesprekken >7d:</strong> Log feedback + volgende stap ({{GesprekkenStale}} matches)</li>
+            <li><strong>Nieuw >3d:</strong> Move naar Selectie of Reject ({{NieuwStale}} matches)</li>
+            <li><strong>Kandidaten >7d:</strong> Stuur update/check-in ({{KandidatenStale}} kandidaten)</li>
+            <li><strong>Open voorstellen:</strong> Stuur naar klant ({{MatchesZonderVoorstel}} matches)</li>
+        </ol>
+        <p style="margin: 15px 0 0 0; padding: 15px; background-color: #fff; border-radius: 4px; font-size: 14px; color: #495057;">
+            <strong>🎯 Efficiency Tip:</strong> Batch process! Block 1 uur maandagochtend voor alle Carerix updates. Gemiddeld 5-8 min per match bij batch processing.
+        </p>
+    </div>
+    
+    <!-- PIPELINE HEALTH -->
+    <div style="background-color: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0; border: 1px solid #dee2e6;">
+        <h3 style="margin-top: 0; color: #495057; font-size: 16px;">🔬 Pipeline Health Analysis</h3>
+        <table style="width: 100%; font-size: 14px;">
+            <tr>
+                <td style="padding: 8px 0; width: 60%;">
+                    <strong>Stage distributie:</strong>
+                </td>
+                <td style="text-align: right; padding: 8px 0;">
+                    <strong style="color: {{PipelineHealthColor}};">{{PipelineHealthScore}}/10</strong>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2" style="padding: 8px 0;">
+                    <div style="background: #dee2e6; height: 20px; border-radius: 10px; overflow: hidden; margin: 5px 0;">
+                        <div style="background: #17a2b8; width: {{NieuwPercent}}%; height: 100%; float: left;"></div>
+                        <div style="background: #28a745; width: {{SelectiePercent}}%; height: 100%; float: left;"></div>
+                        <div style="background: #ffc107; width: {{GesprekkenPercent}}%; height: 100%; float: left;"></div>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2" style="padding: 5px 0; font-size: 13px; color: #6c757d;">
+                    <span style="color: #17a2b8;">█</span> Nieuw ({{NieuwPercent}}%) &nbsp;
+                    <span style="color: #28a745;">█</span> Selectie ({{SelectiePercent}}%) &nbsp;
+                    <span style="color: #ffc107;">█</span> Gesprekken ({{GesprekkenPercent}}%)
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2" style="padding: 10px 0; font-size: 13px; color: #495057;">
+                    <strong>🎯 Ideaal:</strong> 40% Nieuw, 30% Selectie, 20% Gesprekken, 10% Afronding<br>
+                    <strong>{{PipelineInsight}}</strong>
+                </td>
+            </tr>
+        </table>
+    </div>
+    
+    <!-- SOURCE PERFORMANCE -->
+    <div style="background-color: #f8f9fa; padding: 15px; margin: 20px 0; border-radius: 4px; border: 1px solid #dee2e6;">
+        <h3 style="margin-top: 0; color: #495057; font-size: 14px;">📈 Top Bronnen Deze Maand</h3>
+        <table style="width: 100%; font-size: 14px;">
+            <tr>
+                <td style="padding: 5px 0;">Eigen website</td>
+                <td style="text-align: center; width: 40%;">
+                    <div style="background: #e9ecef; height: 8px; border-radius: 4px; position: relative; overflow: hidden;">
+                        <div style="background: #0066cc; width: {{WebsitePercent}}%; height: 100%;"></div>
+                    </div>
+                </td>
+                <td style="text-align: right; padding: 5px 0;"><strong>{{WebsiteKandidaten}}</strong></td>
+            </tr>
+            <tr>
+                <td style="padding: 5px 0;">Online applicaties</td>
+                <td style="text-align: center;">
+                    <div style="background: #e9ecef; height: 8px; border-radius: 4px; position: relative; overflow: hidden;">
+                        <div style="background: #28a745; width: {{OnlinePercent}}%; height: 100%;"></div>
+                    </div>
+                </td>
+                <td style="text-align: right; padding: 5px 0;"><strong>{{OnlineApplicaties}}</strong></td>
+            </tr>
+            <tr>
+                <td style="padding: 5px 0;">Direct toegevoegd</td>
+                <td style="text-align: center;">
+                    <div style="background: #e9ecef; height: 8px; border-radius: 4px; position: relative; overflow: hidden;">
+                        <div style="background: #ffc107; width: {{DirectPercent}}%; height: 100%;"></div>
+                    </div>
+                </td>
+                <td style="text-align: right; padding: 5px 0;"><strong>{{DirectToegevoegd}}</strong></td>
+            </tr>
+        </table>
+    </div>
+    
+    <!-- TEAM BENCHMARK (Optional - shows if available) -->
+    {{#if ShowTeamBenchmark}}
+    <div style="background-color: #e7f3ff; padding: 15px; margin: 20px 0; border-radius: 4px; border-left: 4px solid #0066cc;">
+        <h3 style="margin-top: 0; color: #0066cc; font-size: 14px;">👥 Team Benchmark</h3>
+        <table style="width: 100%; font-size: 13px;">
+            <tr>
+                <td style="padding: 5px 0;"><strong>Success Ratio:</strong></td>
+                <td style="text-align: right; padding: 5px 0;">
+                    Jij: <strong style="color: {{YourSuccessColor}};">{{YourSuccess}}%</strong> | 
+                    Team avg: {{TeamAvgSuccess}}%
+                </td>
+            </tr>
+            <tr>
+                <td style="padding: 5px 0;"><strong>Time to Hire:</strong></td>
+                <td style="text-align: right; padding: 5px 0;">
+                    Jij: <strong style="color: {{YourTimeColor}};">{{YourTime}}d</strong> | 
+                    Team avg: {{TeamAvgTime}}d
+                </td>
+            </tr>
+            <tr>
+                <td style="padding: 5px 0;"><strong>Placements MTD:</strong></td>
+                <td style="text-align: right; padding: 5px 0;">
+                    Jij: <strong style="color: {{YourPlacementsColor}};">{{YourPlacements}}</strong> | 
+                    Team total: {{TeamTotalPlacements}}
+                </td>
+            </tr>
+        </table>
+    </div>
+    {{/if}}
+    
+    <!-- TIP VAN DE WEEK (Rotating, data-driven) -->
+    <div style="background-color: #fff3cd; border-left: 4px solid #ffc107; padding: 15px; margin: 20px 0; border-radius: 4px;">
+        <p style="margin: 0 0 10px 0; font-size: 15px;"><strong>💡 Data-Driven Tip:</strong></p>
+        <p style="margin: 0; font-size: 14px; color: #856404;">{{TipVanDeWeek}}</p>
+    </div>
+    
+    <!-- QUICK ACTIONS (Direct links to Carerix) -->
+    <div style="margin: 25px 0; padding: 20px; background-color: #f8f9fa; border-radius: 8px;">
+        <h3 style="margin-top: 0; font-size: 16px; color: #495057;">⚡ Quick Actions</h3>
+        <table style="width: 100%; font-size: 14px;">
+            <tr>
+                <td style="padding: 8px 0;">
+                    <a href="{{CarerixLinkGesprekkenStale}}" style="color: #0066cc; text-decoration: none;">
+                        🔴 Gesprekken >7d ({{GesprekkenStale}})
+                    </a>
+                </td>
+                <td style="padding: 8px 0;">
+                    <a href="{{CarerixLinkNieuwStale}}" style="color: #0066cc; text-decoration: none;">
+                        🟡 Nieuw >3d ({{NieuwStale}})
+                    </a>
+                </td>
+            </tr>
+            <tr>
+                <td style="padding: 8px 0;">
+                    <a href="{{CarerixLinkKandidatenStale}}" style="color: #0066cc; text-decoration: none;">
+                        📋 Kandidaten >7d ({{KandidatenStale}})
+                    </a>
+                </td>
+                <td style="padding: 8px 0;">
+                    <a href="{{CarerixLinkMatchesZonderVoorstel}}" style="color: #0066cc; text-decoration: none;">
+                        📤 Matches zonder voorstel ({{MatchesZonderVoorstel}})
+                    </a>
+                </td>
+            </tr>
+            <tr>
+                <td style="padding: 8px 0;">
+                    <a href="{{CarerixLinkDashboard}}" style="color: #0066cc; text-decoration: none;">
+                        📊 Mijn dashboard
+                    </a>
+                </td>
+                <td style="padding: 8px 0;">
+                    <a href="{{CarerixLinkVacatures}}" style="color: #0066cc; text-decoration: none;">
+                        💼 Actieve vacatures ({{AantalVacatures}})
+                    </a>
+                </td>
+            </tr>
+        </table>
+    </div>
+    
+    <!-- FOOTER -->
+    <div style="text-align: center; margin: 30px 0;">
+        <p style="font-size: 18px; margin: 0;">Fijn weekend! 🎉</p>
+        <p style="font-size: 14px; color: #6c757d; margin: 5px 0;">Je bent op schema voor een productieve week 💪</p>
+    </div>
+    
+    <hr style="border: none; border-top: 1px solid #ddd; margin: 30px 0;">
+    
+    <p style="font-size: 12px; color: #888; text-align: center;">
+        Deze reminder krijg je elke vrijdag om 09:00<br>
+        Vragen of feedback? Reply op deze mail of ping <strong>@arts</strong> op Slack<br>
+        <a href="{{FeedbackLink}}" style="color: #0066cc; text-decoration: none;">📝 Verbeter deze reminder</a>
+    </p>
+    
+</body>
+</html>
