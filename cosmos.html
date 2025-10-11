@@ -189,83 +189,83 @@
                     let color, size, starType, brightness;
                     const random = Math.random();
                     
-                    // Core region - mixed colors, less yellow dominance
+                    // Core region - realistic distribution matching reference
                     if (pos.region === 'core') {
-                        if (random < 0.35) {
-                            // Red/Orange giants - much smaller
-                            color = this.getClusterColor('redGiant', Math.random() * 0.3 - 0.15);
-                            size = 0.015 + Math.random() * 0.02; // Much smaller
-                            starType = 'redGiant';
-                            brightness = 0.6 + Math.random() * 0.2;
-                        } else if (random < 0.65) {
-                            // Main sequence - much more diverse
-                            color = this.getClusterColor('mainSequence', Math.random() * 0.4 - 0.2);
-                            size = 0.008 + Math.random() * 0.015;
+                        if (random < 0.50) {
+                            // Dominant warm white stars
+                            color = this.getClusterColor('mainSequence', Math.random() * 0.15 - 0.075);
+                            size = 0.004 + Math.random() * 0.008;
                             starType = 'mainSequence';
-                            brightness = 0.6 + Math.random() * 0.3;
-                        } else if (random < 0.75) {
-                            // Blue stragglers
-                            color = this.getClusterColor('blueStragglers', Math.random() * 0.3 - 0.15);
-                            size = 0.010 + Math.random() * 0.020;
-                            starType = 'blueStragglers';
-                            brightness = 0.6 + Math.random() * 0.3;
-                        } else if (random < 0.88) {
-                            // Pink tinted stars - delicate
-                            color = this.getClusterColor('pinkStar', Math.random() * 0.25 - 0.125);
-                            size = 0.008 + Math.random() * 0.015;
-                            starType = 'pinkStar';
-                            brightness = 0.5 + Math.random() * 0.3;
-                        } else if (random < 0.94) {
-                            // Purple tinted stars - subtle
-                            color = this.getClusterColor('purpleStar', Math.random() * 0.2 - 0.1);
-                            size = 0.007 + Math.random() * 0.013;
-                            starType = 'purpleStar';
-                            brightness = 0.5 + Math.random() * 0.25;
+                            brightness = 0.4 + Math.random() * 0.3;
+                        } else if (random < 0.70) {
+                            // Cool white stars
+                            color = this.getClusterColor('coolWhite', Math.random() * 0.12 - 0.06);
+                            size = 0.003 + Math.random() * 0.007;
+                            starType = 'coolWhite';
+                            brightness = 0.35 + Math.random() * 0.25;
+                        } else if (random < 0.85) {
+                            // Warm white-yellow
+                            color = this.getClusterColor('warmWhite', Math.random() * 0.1 - 0.05);
+                            size = 0.005 + Math.random() * 0.010;
+                            starType = 'warmWhite';
+                            brightness = 0.4 + Math.random() * 0.3;
+                        } else if (random < 0.92) {
+                            // Very subtle blue
+                            color = this.getClusterColor('subtleBlue', Math.random() * 0.08 - 0.04);
+                            size = 0.003 + Math.random() * 0.006;
+                            starType = 'subtleBlue';
+                            brightness = 0.3 + Math.random() * 0.25;
+                        } else if (random < 0.97) {
+                            // Subtle orange
+                            color = this.getClusterColor('subtleOrange', Math.random() * 0.08 - 0.04);
+                            size = 0.004 + Math.random() * 0.008;
+                            starType = 'subtleOrange';
+                            brightness = 0.35 + Math.random() * 0.25;
                         } else {
-                            // White dwarfs in core too
-                            color = this.getClusterColor('whiteDwarf', Math.random() * 0.2 - 0.1);
-                            size = 0.006 + Math.random() * 0.012;
-                            starType = 'whiteDwarf';
-                            brightness = 0.4 + Math.random() * 0.25;
+                            // Faint pink accents
+                            color = this.getClusterColor('faintPink', Math.random() * 0.06 - 0.03);
+                            size = 0.003 + Math.random() * 0.006;
+                            starType = 'faintPink';
+                            brightness = 0.25 + Math.random() * 0.2;
                         }
                     } else {
-                        // Halo region - mix of evolved and main sequence
-                        if (random < 0.4) {
-                            // Orange/yellow giants
-                            color = this.getClusterColor('orangeGiant', Math.random() * 0.25 - 0.125);
-                            size = 0.012 + Math.random() * 0.018; // Much smaller
-                            starType = 'orangeGiant';
-                            brightness = 0.9 + Math.random() * 0.4;
-                        } else if (random < 0.75) {
-                            // Main sequence stars
-                            color = this.getClusterColor('mainSequence', Math.random() * 0.2 - 0.1);
-                            size = 0.006 + Math.random() * 0.012; // Much smaller
+                        // Halo region - sparser, matching reference fade-out
+                        if (random < 0.45) {
+                            // Neutral gray stars - dominant in halo
+                            color = this.getClusterColor('neutralGray', Math.random() * 0.1 - 0.05);
+                            size = 0.002 + Math.random() * 0.005;
+                            starType = 'neutralGray';
+                            brightness = 0.2 + Math.random() * 0.2;
+                        } else if (random < 0.70) {
+                            // Cool white stars - scattered
+                            color = this.getClusterColor('coolWhite', Math.random() * 0.08 - 0.04);
+                            size = 0.003 + Math.random() * 0.006;
+                            starType = 'coolWhite';
+                            brightness = 0.25 + Math.random() * 0.2;
+                        } else if (random < 0.85) {
+                            // Main sequence - dimmer in halo
+                            color = this.getClusterColor('mainSequence', Math.random() * 0.1 - 0.05);
+                            size = 0.003 + Math.random() * 0.007;
                             starType = 'mainSequence';
-                            brightness = 0.6 + Math.random() * 0.3;
-                        } else if (random < 0.82) {
-                            // White dwarfs - end stage
-                            color = this.getClusterColor('whiteDwarf', Math.random() * 0.15 - 0.075);
-                            size = 0.004 + Math.random() * 0.008; // Very small
-                            starType = 'whiteDwarf';
-                            brightness = 0.35 + Math.random() * 0.2;
-                        } else if (random < 0.91) {
-                            // Pink stars in halo - subtle
-                            color = this.getClusterColor('pinkStar', Math.random() * 0.2 - 0.1);
-                            size = 0.006 + Math.random() * 0.012;
-                            starType = 'pinkStar';
-                            brightness = 0.4 + Math.random() * 0.25;
-                        } else if (random < 0.96) {
-                            // Purple stars in halo - delicate
-                            color = this.getClusterColor('purpleStar', Math.random() * 0.15 - 0.075);
-                            size = 0.005 + Math.random() * 0.010;
-                            starType = 'purpleStar';
-                            brightness = 0.4 + Math.random() * 0.2;
+                            brightness = 0.2 + Math.random() * 0.25;
+                        } else if (random < 0.93) {
+                            // Very subtle blue accents
+                            color = this.getClusterColor('subtleBlue', Math.random() * 0.06 - 0.03);
+                            size = 0.002 + Math.random() * 0.004;
+                            starType = 'subtleBlue';
+                            brightness = 0.15 + Math.random() * 0.2;
+                        } else if (random < 0.98) {
+                            // Faint orange accents  
+                            color = this.getClusterColor('subtleOrange', Math.random() * 0.06 - 0.03);
+                            size = 0.003 + Math.random() * 0.005;
+                            starType = 'subtleOrange';
+                            brightness = 0.2 + Math.random() * 0.2;
                         } else {
-                            // Rare bright stars
-                            color = this.getClusterColor('brightStar', Math.random() * 0.2 - 0.1);
-                            size = 0.012 + Math.random() * 0.020; // Smaller bright stars
-                            starType = 'brightStar';
-                            brightness = 0.8 + Math.random() * 0.3;
+                            // Barely visible pink
+                            color = this.getClusterColor('faintPink', Math.random() * 0.04 - 0.02);
+                            size = 0.002 + Math.random() * 0.004;
+                            starType = 'faintPink';
+                            brightness = 0.12 + Math.random() * 0.15;
                         }
                     }
                     
@@ -296,15 +296,15 @@
             }
 
             getClusterColor(type, variation) {
+                // Colors exactly matching reference image - very subtle
                 const colors = {
-                    redGiant: [0.85, 0.55, 0.45],    // Warmer, softer red-orange
-                    mainSequence: [0.82, 0.78, 0.75], // Neutral white-yellow
-                    blueStragglers: [0.75, 0.82, 0.92], // Soft blue
-                    orangeGiant: [0.88, 0.68, 0.52],  // Gentle orange
-                    whiteDwarf: [0.88, 0.85, 0.92],   // Cool white with purple hint
-                    brightStar: [0.90, 0.88, 0.95],   // Delicate white-purple
-                    pinkStar: [0.92, 0.75, 0.85],     // New: Soft pink stars
-                    purpleStar: [0.85, 0.78, 0.92]    // New: Delicate purple stars
+                    mainSequence: [0.92, 0.90, 0.88], // Dominant warm white
+                    coolWhite: [0.88, 0.90, 0.92],    // Cool white stars  
+                    warmWhite: [0.94, 0.92, 0.85],    // Warm white-yellow
+                    subtleBlue: [0.85, 0.88, 0.94],   // Very subtle blue
+                    subtleOrange: [0.90, 0.85, 0.78], // Very subtle orange
+                    faintPink: [0.90, 0.86, 0.88],    // Barely visible pink
+                    neutralGray: [0.86, 0.86, 0.86]   // Neutral gray stars
                 };
                 
                 const baseColor = colors[type] || [1.0, 1.0, 1.0];
@@ -457,7 +457,7 @@
             init() {
                 // Setup scene
                 this.scene = new THREE.Scene();
-                this.scene.background = new THREE.Color(0x000006); // Very dark blue-black
+                this.scene.background = new THREE.Color(0x000000); // Pure black like reference
 
                 // Setup camera
                 this.camera = new THREE.PerspectiveCamera(
@@ -498,12 +498,12 @@
                     cross: starCatalog.filter(s => s.shapeType === 'cross')
                 };
 
-                // Create optimized star systems with much larger point sizes for tiny stars
+                // Optimized rendering to exactly match reference - very fine detail
                 const systems = [
-                    this.createStarSystem(starGroups.tiny, textures.tiny, 80),  // Much larger to see tiny stars
-                    this.createStarSystem(starGroups.medium, textures.medium, 100), // Larger for medium
-                    this.createStarSystem(starGroups.round, textures.brightRound, 120), // Larger for round
-                    this.createStarSystem(starGroups.cross, textures.brightCross, 140) // Larger for cross
+                    this.createStarSystem(starGroups.tiny, textures.tiny, 200),   // Very large multiplier for tiny stars to be visible
+                    this.createStarSystem(starGroups.medium, textures.medium, 180), // Large for medium visibility
+                    this.createStarSystem(starGroups.round, textures.brightRound, 160), // Smaller for subtle round
+                    this.createStarSystem(starGroups.cross, textures.brightCross, 140) // Controlled cross visibility
                 ].filter(s => s);
 
                 console.log(`Created ${systems.length} star systems`);
