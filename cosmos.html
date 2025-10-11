@@ -144,12 +144,12 @@
             // Globular cluster distribution - realistic physics based
             generateGlobularCluster(totalStars, coreRadius, haloRadius) {
                 const points = [];
-                const coreStars = Math.floor(totalStars * 0.3); // 30% in dense core
-                const haloStars = totalStars - coreStars; // 70% in halo
+                const coreStars = Math.floor(totalStars * 0.2); // 20% in core (less dense)
+                const haloStars = totalStars - coreStars; // 80% in halo (more spread)
 
-                // Generate core stars - very dense
+                // Generate core stars - less concentrated
                 for (let i = 0; i < coreStars; i++) {
-                    const r = Math.pow(Math.random(), 0.3) * coreRadius; // Concentrated distribution
+                    const r = Math.pow(Math.random(), 0.5) * coreRadius; // Less concentrated distribution
                     const theta = Math.random() * Math.PI * 2;
                     const phi = Math.acos(2 * Math.random() - 1);
                     
@@ -160,9 +160,9 @@
                     points.push({ x, y, z, region: 'core', distanceFromCenter: r });
                 }
 
-                // Generate halo stars - distributed outward
+                // Generate halo stars - more spread out
                 for (let i = 0; i < haloStars; i++) {
-                    const r = coreRadius + Math.pow(Math.random(), 0.8) * (haloRadius - coreRadius);
+                    const r = coreRadius + Math.pow(Math.random(), 1.2) * (haloRadius - coreRadius); // More spread
                     const theta = Math.random() * Math.PI * 2;
                     const phi = Math.acos(2 * Math.random() - 1);
                     
@@ -178,8 +178,8 @@
 
             generateStarCatalog() {
                 const stars = [];
-                const coreRadius = 8;
-                const haloRadius = 25;
+                const coreRadius = 15;  // Much larger core
+                const haloRadius = 45;  // Much larger overall radius
                 const positions = this.generateGlobularCluster(55000, coreRadius, haloRadius);
                 
                 positions.forEach((pos) => {
@@ -466,7 +466,7 @@
                     0.1,
                     1000
                 );
-                this.camera.position.set(0, 0, 60);
+                this.camera.position.set(0, 0, 90); // Further back to see larger cluster
                 this.camera.lookAt(0, 0, 0);
 
                 // Setup renderer
@@ -562,8 +562,8 @@
                 this.container.addEventListener('wheel', (e) => {
                     e.preventDefault();
                     const zoomSpeed = 0.08;
-                    const minDistance = 20;
-                    const maxDistance = 120;
+                    const minDistance = 40;  // Closer min for larger cluster
+                    const maxDistance = 200; // Further max for full view
                     this.camera.position.z = Math.max(minDistance, Math.min(maxDistance, this.camera.position.z + e.deltaY * zoomSpeed));
                 });
 
