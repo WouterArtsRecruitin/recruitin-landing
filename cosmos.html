@@ -120,7 +120,7 @@
         </div>
 
         <div class="ui-overlay star-count" id="starCount" style="display: none;">
-            75.000 sterren • Realistische cluster
+            55.000 sterren • Realistische cluster
         </div>
     </div>
 
@@ -180,7 +180,7 @@
                 const stars = [];
                 const coreRadius = 8;
                 const haloRadius = 25;
-                const positions = this.generateGlobularCluster(75000, coreRadius, haloRadius);
+                const positions = this.generateGlobularCluster(55000, coreRadius, haloRadius);
                 
                 positions.forEach((pos) => {
                     const distanceRatio = pos.distanceFromCenter / haloRadius;
@@ -192,56 +192,80 @@
                     // Core region - mixed colors, less yellow dominance
                     if (pos.region === 'core') {
                         if (random < 0.35) {
-                            // Red/Orange giants - warmer tones
+                            // Red/Orange giants - much smaller
                             color = this.getClusterColor('redGiant', Math.random() * 0.3 - 0.15);
-                            size = 0.08 + Math.random() * 0.10;
+                            size = 0.015 + Math.random() * 0.02; // Much smaller
                             starType = 'redGiant';
-                            brightness = 0.8 + Math.random() * 0.25;
+                            brightness = 0.6 + Math.random() * 0.2;
                         } else if (random < 0.65) {
                             // Main sequence - much more diverse
                             color = this.getClusterColor('mainSequence', Math.random() * 0.4 - 0.2);
-                            size = 0.04 + Math.random() * 0.06;
+                            size = 0.008 + Math.random() * 0.015;
                             starType = 'mainSequence';
                             brightness = 0.6 + Math.random() * 0.3;
-                        } else if (random < 0.85) {
-                            // Blue stragglers - more prominent
+                        } else if (random < 0.75) {
+                            // Blue stragglers
                             color = this.getClusterColor('blueStragglers', Math.random() * 0.3 - 0.15);
-                            size = 0.05 + Math.random() * 0.08;
+                            size = 0.010 + Math.random() * 0.020;
                             starType = 'blueStragglers';
-                            brightness = 0.7 + Math.random() * 0.4;
+                            brightness = 0.6 + Math.random() * 0.3;
+                        } else if (random < 0.88) {
+                            // Pink tinted stars - delicate
+                            color = this.getClusterColor('pinkStar', Math.random() * 0.25 - 0.125);
+                            size = 0.008 + Math.random() * 0.015;
+                            starType = 'pinkStar';
+                            brightness = 0.5 + Math.random() * 0.3;
+                        } else if (random < 0.94) {
+                            // Purple tinted stars - subtle
+                            color = this.getClusterColor('purpleStar', Math.random() * 0.2 - 0.1);
+                            size = 0.007 + Math.random() * 0.013;
+                            starType = 'purpleStar';
+                            brightness = 0.5 + Math.random() * 0.25;
                         } else {
                             // White dwarfs in core too
                             color = this.getClusterColor('whiteDwarf', Math.random() * 0.2 - 0.1);
-                            size = 0.03 + Math.random() * 0.05;
+                            size = 0.006 + Math.random() * 0.012;
                             starType = 'whiteDwarf';
-                            brightness = 0.5 + Math.random() * 0.3;
+                            brightness = 0.4 + Math.random() * 0.25;
                         }
                     } else {
                         // Halo region - mix of evolved and main sequence
                         if (random < 0.4) {
                             // Orange/yellow giants
                             color = this.getClusterColor('orangeGiant', Math.random() * 0.25 - 0.125);
-                            size = 0.06 + Math.random() * 0.10; // 0.06-0.16
+                            size = 0.012 + Math.random() * 0.018; // Much smaller
                             starType = 'orangeGiant';
                             brightness = 0.9 + Math.random() * 0.4;
                         } else if (random < 0.75) {
                             // Main sequence stars
                             color = this.getClusterColor('mainSequence', Math.random() * 0.2 - 0.1);
-                            size = 0.03 + Math.random() * 0.05; // 0.03-0.08
+                            size = 0.006 + Math.random() * 0.012; // Much smaller
                             starType = 'mainSequence';
                             brightness = 0.6 + Math.random() * 0.3;
-                        } else if (random < 0.9) {
+                        } else if (random < 0.82) {
                             // White dwarfs - end stage
                             color = this.getClusterColor('whiteDwarf', Math.random() * 0.15 - 0.075);
-                            size = 0.02 + Math.random() * 0.03; // 0.02-0.05
+                            size = 0.004 + Math.random() * 0.008; // Very small
                             starType = 'whiteDwarf';
+                            brightness = 0.35 + Math.random() * 0.2;
+                        } else if (random < 0.91) {
+                            // Pink stars in halo - subtle
+                            color = this.getClusterColor('pinkStar', Math.random() * 0.2 - 0.1);
+                            size = 0.006 + Math.random() * 0.012;
+                            starType = 'pinkStar';
+                            brightness = 0.4 + Math.random() * 0.25;
+                        } else if (random < 0.96) {
+                            // Purple stars in halo - delicate
+                            color = this.getClusterColor('purpleStar', Math.random() * 0.15 - 0.075);
+                            size = 0.005 + Math.random() * 0.010;
+                            starType = 'purpleStar';
                             brightness = 0.4 + Math.random() * 0.2;
                         } else {
                             // Rare bright stars
                             color = this.getClusterColor('brightStar', Math.random() * 0.2 - 0.1);
-                            size = 0.08 + Math.random() * 0.10; // 0.08-0.18
+                            size = 0.012 + Math.random() * 0.020; // Smaller bright stars
                             starType = 'brightStar';
-                            brightness = 1.0 + Math.random() * 0.4;
+                            brightness = 0.8 + Math.random() * 0.3;
                         }
                     }
                     
@@ -273,12 +297,14 @@
 
             getClusterColor(type, variation) {
                 const colors = {
-                    redGiant: [0.9, 0.5, 0.3],      // Less saturated orange-red
-                    mainSequence: [0.85, 0.8, 0.75], // Much less yellow, more neutral
-                    blueStragglers: [0.75, 0.85, 0.95], // Subtle blue tint
-                    orangeGiant: [0.9, 0.65, 0.45],  // Warmer orange
-                    whiteDwarf: [0.9, 0.92, 0.95],   // Cooler white with blue hint
-                    brightStar: [0.85, 0.87, 0.92]   // Less intense white
+                    redGiant: [0.85, 0.55, 0.45],    // Warmer, softer red-orange
+                    mainSequence: [0.82, 0.78, 0.75], // Neutral white-yellow
+                    blueStragglers: [0.75, 0.82, 0.92], // Soft blue
+                    orangeGiant: [0.88, 0.68, 0.52],  // Gentle orange
+                    whiteDwarf: [0.88, 0.85, 0.92],   // Cool white with purple hint
+                    brightStar: [0.90, 0.88, 0.95],   // Delicate white-purple
+                    pinkStar: [0.92, 0.75, 0.85],     // New: Soft pink stars
+                    purpleStar: [0.85, 0.78, 0.92]    // New: Delicate purple stars
                 };
                 
                 const baseColor = colors[type] || [1.0, 1.0, 1.0];
@@ -295,26 +321,26 @@
                 
                 switch(type) {
                     case 'tiny':
-                        canvas.width = 8;
-                        canvas.height = 8;
-                        const tinyGrad = ctx.createRadialGradient(4, 4, 0, 4, 4, 4);
-                        tinyGrad.addColorStop(0, 'rgba(255, 255, 255, 1)');
-                        tinyGrad.addColorStop(0.6, 'rgba(255, 255, 255, 0.8)');
+                        canvas.width = 4;
+                        canvas.height = 4;
+                        const tinyGrad = ctx.createRadialGradient(2, 2, 0, 2, 2, 2);
+                        tinyGrad.addColorStop(0, 'rgba(255, 255, 255, 0.9)');
+                        tinyGrad.addColorStop(0.5, 'rgba(255, 255, 255, 0.4)');
                         tinyGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
                         ctx.fillStyle = tinyGrad;
-                        ctx.fillRect(0, 0, 8, 8);
+                        ctx.fillRect(0, 0, 4, 4);
                         break;
                         
                     case 'medium':
-                        canvas.width = 16;
-                        canvas.height = 16;
-                        const medGrad = ctx.createRadialGradient(8, 8, 0, 8, 8, 8);
-                        medGrad.addColorStop(0, 'rgba(255, 255, 255, 1)');
-                        medGrad.addColorStop(0.4, 'rgba(255, 255, 255, 0.9)');
-                        medGrad.addColorStop(0.7, 'rgba(255, 255, 255, 0.4)');
+                        canvas.width = 8;
+                        canvas.height = 8;
+                        const medGrad = ctx.createRadialGradient(4, 4, 0, 4, 4, 4);
+                        medGrad.addColorStop(0, 'rgba(255, 255, 255, 0.8)');
+                        medGrad.addColorStop(0.5, 'rgba(255, 255, 255, 0.5)');
+                        medGrad.addColorStop(0.8, 'rgba(255, 255, 255, 0.2)');
                         medGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
                         ctx.fillStyle = medGrad;
-                        ctx.fillRect(0, 0, 16, 16);
+                        ctx.fillRect(0, 0, 8, 8);
                         break;
                         
                     case 'brightRound':
@@ -472,12 +498,12 @@
                     cross: starCatalog.filter(s => s.shapeType === 'cross')
                 };
 
-                // Create optimized star systems
+                // Create optimized star systems with much larger point sizes for tiny stars
                 const systems = [
-                    this.createStarSystem(starGroups.tiny, textures.tiny, 12),
-                    this.createStarSystem(starGroups.medium, textures.medium, 18),
-                    this.createStarSystem(starGroups.round, textures.brightRound, 28),
-                    this.createStarSystem(starGroups.cross, textures.brightCross, 35)
+                    this.createStarSystem(starGroups.tiny, textures.tiny, 80),  // Much larger to see tiny stars
+                    this.createStarSystem(starGroups.medium, textures.medium, 100), // Larger for medium
+                    this.createStarSystem(starGroups.round, textures.brightRound, 120), // Larger for round
+                    this.createStarSystem(starGroups.cross, textures.brightCross, 140) // Larger for cross
                 ].filter(s => s);
 
                 console.log(`Created ${systems.length} star systems`);
