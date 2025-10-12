@@ -189,83 +189,125 @@
                     let color, size, starType, brightness;
                     const random = Math.random();
                     
-                    // Core region - realistic distribution matching reference
+                    // Core region - realistic distribution matching reference with enhanced size variety
                     if (pos.region === 'core') {
-                        if (random < 0.50) {
-                            // Dominant warm white stars
-                            color = this.getClusterColor('mainSequence', Math.random() * 0.15 - 0.075);
-                            size = 0.004 + Math.random() * 0.008;
+                        if (random < 0.35) {
+                            // Dominant warm white-yellow stars (main sequence) - reduced white dominance
+                            color = this.getClusterColor('mainSequence', Math.random() * 0.12 - 0.06);
+                            size = 0.003 + Math.pow(Math.random(), 1.8) * 0.012; // More varied sizes
                             starType = 'mainSequence';
-                            brightness = 0.4 + Math.random() * 0.3;
-                        } else if (random < 0.70) {
-                            // Cool white stars
-                            color = this.getClusterColor('coolWhite', Math.random() * 0.12 - 0.06);
-                            size = 0.003 + Math.random() * 0.007;
-                            starType = 'coolWhite';
-                            brightness = 0.35 + Math.random() * 0.25;
-                        } else if (random < 0.85) {
-                            // Warm white-yellow
-                            color = this.getClusterColor('warmWhite', Math.random() * 0.1 - 0.05);
-                            size = 0.005 + Math.random() * 0.010;
-                            starType = 'warmWhite';
-                            brightness = 0.4 + Math.random() * 0.3;
-                        } else if (random < 0.92) {
-                            // Very subtle blue
-                            color = this.getClusterColor('subtleBlue', Math.random() * 0.08 - 0.04);
-                            size = 0.003 + Math.random() * 0.006;
-                            starType = 'subtleBlue';
-                            brightness = 0.3 + Math.random() * 0.25;
-                        } else if (random < 0.97) {
-                            // Subtle orange
-                            color = this.getClusterColor('subtleOrange', Math.random() * 0.08 - 0.04);
-                            size = 0.004 + Math.random() * 0.008;
+                            brightness = 0.35 + Math.random() * 0.35;
+                        } else if (random < 0.55) {
+                            // More warm orange tones - increased from warm white
+                            color = this.getClusterColor('subtleOrange', Math.random() * 0.1 - 0.05);
+                            size = 0.004 + Math.pow(Math.random(), 1.5) * 0.015; // Enhanced size variation
                             starType = 'subtleOrange';
-                            brightness = 0.35 + Math.random() * 0.25;
+                            brightness = 0.4 + Math.random() * 0.35;
+                        } else if (random < 0.70) {
+                            // Warm white variations - reduced 
+                            color = this.getClusterColor('warmWhite', Math.random() * 0.08 - 0.04);
+                            size = 0.003 + Math.pow(Math.random(), 1.8) * 0.012;
+                            starType = 'warmWhite';
+                            brightness = 0.35 + Math.random() * 0.3;
+                        } else if (random < 0.80) {
+                            // More deeper orange tones from reference
+                            color = this.getClusterColor('deepOrange', Math.random() * 0.08 - 0.04);
+                            size = 0.003 + Math.pow(Math.random(), 1.7) * 0.012;
+                            starType = 'deepOrange';
+                            brightness = 0.28 + Math.random() * 0.32;
+                        } else if (random < 0.88) {
+                            // More faint red hints
+                            color = this.getClusterColor('faintRed', Math.random() * 0.07 - 0.035);
+                            size = 0.002 + Math.pow(Math.random(), 1.8) * 0.012;
+                            starType = 'faintRed';
+                            brightness = 0.26 + Math.random() * 0.30;
+                        } else if (random < 0.92) {
+                            // Cool white stars - significantly reduced
+                            color = this.getClusterColor('coolWhite', Math.random() * 0.06 - 0.03);
+                            size = 0.002 + Math.pow(Math.random(), 2.0) * 0.009;
+                            starType = 'coolWhite';
+                            brightness = 0.28 + Math.random() * 0.28;
+                        } else if (random < 0.94) {
+                            // Enhanced light blue hints
+                            color = this.getClusterColor('subtleBlue', Math.random() * 0.06 - 0.03);
+                            size = 0.002 + Math.pow(Math.random(), 2.0) * 0.010;
+                            starType = 'subtleBlue';
+                            brightness = 0.24 + Math.random() * 0.28;
+                        } else if (random < 0.97) {
+                            // Light purple accents
+                            color = this.getClusterColor('lightPurple', Math.random() * 0.05 - 0.025);
+                            size = 0.002 + Math.pow(Math.random(), 1.9) * 0.009;
+                            starType = 'lightPurple';
+                            brightness = 0.22 + Math.random() * 0.26;
                         } else {
-                            // Faint pink accents
-                            color = this.getClusterColor('faintPink', Math.random() * 0.06 - 0.03);
-                            size = 0.003 + Math.random() * 0.006;
+                            // Faint pink-white accents
+                            color = this.getClusterColor('faintPink', Math.random() * 0.04 - 0.02);
+                            size = 0.002 + Math.pow(Math.random(), 1.9) * 0.009;
                             starType = 'faintPink';
-                            brightness = 0.25 + Math.random() * 0.2;
+                            brightness = 0.2 + Math.random() * 0.23;
                         }
                     } else {
-                        // Halo region - sparser, matching reference fade-out
-                        if (random < 0.45) {
-                            // Neutral gray stars - dominant in halo
-                            color = this.getClusterColor('neutralGray', Math.random() * 0.1 - 0.05);
-                            size = 0.002 + Math.random() * 0.005;
+                        // Halo region - sparser, matching reference fade-out with enhanced size variety
+                        if (random < 0.40) {
+                            // Neutral gray-cool stars - dominant in halo
+                            color = this.getClusterColor('neutralGray', Math.random() * 0.08 - 0.04);
+                            size = 0.002 + Math.pow(Math.random(), 2.5) * 0.007; // Wide size range for halo
                             starType = 'neutralGray';
-                            brightness = 0.2 + Math.random() * 0.2;
-                        } else if (random < 0.70) {
-                            // Cool white stars - scattered
-                            color = this.getClusterColor('coolWhite', Math.random() * 0.08 - 0.04);
-                            size = 0.003 + Math.random() * 0.006;
-                            starType = 'coolWhite';
-                            brightness = 0.25 + Math.random() * 0.2;
-                        } else if (random < 0.85) {
-                            // Main sequence - dimmer in halo
-                            color = this.getClusterColor('mainSequence', Math.random() * 0.1 - 0.05);
-                            size = 0.003 + Math.random() * 0.007;
+                            brightness = 0.18 + Math.random() * 0.22;
+                        } else if (random < 0.65) {
+                            // Main sequence - dimmer in halo with more size variation
+                            color = this.getClusterColor('mainSequence', Math.random() * 0.09 - 0.045);
+                            size = 0.002 + Math.pow(Math.random(), 2.1) * 0.009;
                             starType = 'mainSequence';
-                            brightness = 0.2 + Math.random() * 0.25;
-                        } else if (random < 0.93) {
-                            // Very subtle blue accents
-                            color = this.getClusterColor('subtleBlue', Math.random() * 0.06 - 0.03);
-                            size = 0.002 + Math.random() * 0.004;
-                            starType = 'subtleBlue';
-                            brightness = 0.15 + Math.random() * 0.2;
-                        } else if (random < 0.98) {
-                            // Faint orange accents  
-                            color = this.getClusterColor('subtleOrange', Math.random() * 0.06 - 0.03);
-                            size = 0.003 + Math.random() * 0.005;
+                            brightness = 0.2 + Math.random() * 0.28;
+                        } else if (random < 0.78) {
+                            // Cool white stars - scattered
+                            color = this.getClusterColor('coolWhite', Math.random() * 0.07 - 0.035);
+                            size = 0.002 + Math.pow(Math.random(), 1.9) * 0.008;
+                            starType = 'coolWhite';
+                            brightness = 0.22 + Math.random() * 0.25;
+                        } else if (random < 0.88) {
+                            // Warm white - sparse in halo
+                            color = this.getClusterColor('warmWhite', Math.random() * 0.06 - 0.03);
+                            size = 0.002 + Math.pow(Math.random(), 2.3) * 0.007;
+                            starType = 'warmWhite';
+                            brightness = 0.2 + Math.random() * 0.24;
+                        } else if (random < 0.91) {
+                            // Very subtle orange accents
+                            color = this.getClusterColor('subtleOrange', Math.random() * 0.05 - 0.025);
+                            size = 0.002 + Math.pow(Math.random(), 2.4) * 0.006;
                             starType = 'subtleOrange';
-                            brightness = 0.2 + Math.random() * 0.2;
+                            brightness = 0.18 + Math.random() * 0.22;
+                        } else if (random < 0.94) {
+                            // Sparse deeper orange in halo
+                            color = this.getClusterColor('deepOrange', Math.random() * 0.04 - 0.02);
+                            size = 0.002 + Math.pow(Math.random(), 2.3) * 0.007;
+                            starType = 'deepOrange';
+                            brightness = 0.16 + Math.random() * 0.24;
+                        } else if (random < 0.97) {
+                            // Faint red hints in halo
+                            color = this.getClusterColor('faintRed', Math.random() * 0.03 - 0.015);
+                            size = 0.002 + Math.pow(Math.random(), 2.5) * 0.006;
+                            starType = 'faintRed';
+                            brightness = 0.14 + Math.random() * 0.22;
+                        } else if (random < 0.975) {
+                            // Enhanced light blue hints in halo
+                            color = this.getClusterColor('subtleBlue', Math.random() * 0.05 - 0.025);
+                            size = 0.001 + Math.pow(Math.random(), 2.4) * 0.006;
+                            starType = 'subtleBlue';
+                            brightness = 0.16 + Math.random() * 0.22;
+                        } else if (random < 0.99) {
+                            // Light purple accents in halo
+                            color = this.getClusterColor('lightPurple', Math.random() * 0.04 - 0.02);
+                            size = 0.001 + Math.pow(Math.random(), 2.5) * 0.005;
+                            starType = 'lightPurple';
+                            brightness = 0.14 + Math.random() * 0.20;
                         } else {
-                            // Barely visible pink
-                            color = this.getClusterColor('faintPink', Math.random() * 0.04 - 0.02);
-                            size = 0.002 + Math.random() * 0.004;
+                            // Barely visible pink-white
+                            color = this.getClusterColor('faintPink', Math.random() * 0.03 - 0.015);
+                            size = 0.001 + Math.pow(Math.random(), 2.8) * 0.004;
                             starType = 'faintPink';
-                            brightness = 0.12 + Math.random() * 0.15;
+                            brightness = 0.12 + Math.random() * 0.18;
                         }
                     }
                     
@@ -296,22 +338,25 @@
             }
 
             getClusterColor(type, variation) {
-                // Colors exactly matching reference image - very subtle
+                // Perfectly matching reference colors - dominated by warm white-yellow with subtle tints
                 const colors = {
-                    mainSequence: [0.92, 0.90, 0.88], // Dominant warm white
-                    coolWhite: [0.88, 0.90, 0.92],    // Cool white stars  
-                    warmWhite: [0.94, 0.92, 0.85],    // Warm white-yellow
-                    subtleBlue: [0.85, 0.88, 0.94],   // Very subtle blue
-                    subtleOrange: [0.90, 0.85, 0.78], // Very subtle orange
-                    faintPink: [0.90, 0.86, 0.88],    // Barely visible pink
-                    neutralGray: [0.86, 0.86, 0.86]   // Neutral gray stars
+                    mainSequence: [0.94, 0.91, 0.84], // Dominant warm white-yellow (most stars)
+                    coolWhite: [0.90, 0.92, 0.95],    // Pure white-cool tint
+                    warmWhite: [0.96, 0.93, 0.82],    // Slightly warmer than main sequence
+                    subtleBlue: [0.85, 0.90, 0.98],   // Enhanced light blue hints
+                    lightPurple: [0.90, 0.86, 0.95],  // Light purple accents
+                    subtleOrange: [0.95, 0.86, 0.72], // Enhanced warm orange accents
+                    deepOrange: [0.92, 0.78, 0.65],   // Deeper orange tones from reference
+                    faintRed: [0.89, 0.82, 0.78],     // Subtle red-orange hints
+                    faintPink: [0.92, 0.89, 0.91],    // Barely perceptible pink-white
+                    neutralGray: [0.88, 0.88, 0.90]   // Cool neutral with slight blue
                 };
                 
                 const baseColor = colors[type] || [1.0, 1.0, 1.0];
                 return new THREE.Color(
                     Math.max(0, Math.min(1, baseColor[0] + variation)),
-                    Math.max(0, Math.min(1, baseColor[1] + variation * 0.8)),
-                    Math.max(0, Math.min(1, baseColor[2] + variation * 0.6))
+                    Math.max(0, Math.min(1, baseColor[1] + variation * 0.7)),
+                    Math.max(0, Math.min(1, baseColor[2] + variation * 0.5))
                 );
             }
 
