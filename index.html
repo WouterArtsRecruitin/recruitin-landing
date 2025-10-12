@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Globular Cluster | Recruitin</title>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.144.0/build/three.min.js"></script>
+    <title>Tech Talent Insights - Recruitin</title>
+    <meta name="description" content="Ontvang maandelijks arbeidsmarkt insights voor technische en industriële sectoren in Midden-Oost en Zuid Nederland.">
     <style>
         * {
             margin: 0;
@@ -13,668 +13,504 @@
         }
         
         body {
-            font-family: system-ui, -apple-system, sans-serif;
-            background: #000000;
-            overflow: hidden;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+            color: #4A4A4A;
+            line-height: 1.6;
+            background: #f5f5f5;
         }
         
-        #container {
-            width: 100vw;
-            height: 100vh;
-            position: relative;
-            cursor: grab;
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
         }
         
-        #container.dragging {
-            cursor: grabbing;
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #4A4A4A 0%, #2a2a2a 100%);
+            padding: 20px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
         }
         
-        .ui-overlay {
-            position: absolute;
-            z-index: 100;
-            pointer-events: none;
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
         
-        .welcome-text {
-            bottom: 15%;
-            left: 50%;
-            transform: translateX(-50%);
-            color: rgba(255, 255, 255, 0.85);
-            font-size: 18px;
-            font-weight: 300;
+        .logo {
+            max-width: 180px;
+            height: auto;
+        }
+        
+        .header-links a {
+            color: #F5A623;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        
+        .header-links a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #4A4A4A 0%, #2a2a2a 100%);
+            color: white;
+            padding: 80px 0;
             text-align: center;
-            letter-spacing: 0.5px;
         }
         
-        .welcome-text .symbol {
-            margin-bottom: 8px;
-            opacity: 0.6;
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .hero .highlight {
+            color: #F5A623;
+        }
+        
+        .hero .tagline {
+            font-size: 24px;
+            font-style: italic;
+            color: #F5A623;
+            margin-bottom: 15px;
+        }
+        
+        .hero .subtitle {
+            font-size: 18px;
+            color: #cccccc;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .hero .stats {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .hero .stat {
+            text-align: center;
+        }
+        
+        .hero .stat-number {
+            font-size: 36px;
+            font-weight: 700;
+            color: #F5A623;
+            display: block;
+        }
+        
+        .hero .stat-label {
             font-size: 14px;
+            color: #cccccc;
+            margin-top: 5px;
         }
         
-        .welcome-text .subtitle {
-            font-size: 14px;
-            opacity: 0.5;
-            margin-top: 8px;
+        /* Benefits Section */
+        .benefits {
+            background: white;
+            padding: 60px 0;
         }
         
-        .status-indicator {
-            top: 20px;
-            right: 20px;
-            background: rgba(0, 0, 0, 0.3);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            font-weight: 700;
+            color: #4A4A4A;
+            margin-bottom: 50px;
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .benefit-card {
+            background: #f8f9fa;
+            padding: 30px;
             border-radius: 8px;
-            padding: 8px 12px;
-            color: rgba(255, 255, 255, 0.6);
-            font-size: 12px;
+            border-left: 4px solid #F5A623;
+            transition: transform 0.2s;
+        }
+        
+        .benefit-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .benefit-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .benefit-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #4A4A4A;
+            margin-bottom: 10px;
+        }
+        
+        .benefit-description {
+            font-size: 15px;
+            color: #555;
+            line-height: 1.6;
+        }
+        
+        /* Form Section */
+        .form-section {
+            background: linear-gradient(to bottom, #f8f9fa, #e5e7eb);
+            padding: 60px 0;
+        }
+        
+        .form-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+        }
+        
+        .form-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .form-header h2 {
+            font-size: 32px;
+            font-weight: 700;
+            color: #4A4A4A;
+            margin-bottom: 10px;
+        }
+        
+        .form-header p {
+            font-size: 16px;
+            color: #777;
+        }
+        
+        .form-accent {
+            height: 4px;
+            background: #F5A623;
+            margin: 20px 0 30px;
+            border-radius: 2px;
+        }
+        
+        /* Jotform Embed - FIXED */
+        .jotform-container {
+            width: 100%;
+            position: relative;
+        }
+        
+        .jotform-embed {
+            width: 100%;
+            height: 700px;
+            border: none;
+        }
+        
+        /* Trust Indicators */
+        .trust {
+            background: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+        
+        .trust-badges {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        
+        .trust-badge {
             display: flex;
             align-items: center;
             gap: 8px;
+            color: #777;
+            font-size: 14px;
         }
         
-        .status-dot {
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: #4ade80;
-            transition: background 0.3s;
+        .trust-icon {
+            font-size: 20px;
+            color: #48BB78;
         }
         
-        .status-dot.manual {
-            background: #64748b;
+        /* Footer */
+        .footer {
+            background: #4A4A4A;
+            color: white;
+            padding: 40px 0;
+            text-align: center;
         }
         
-        .star-count {
-            bottom: 20px;
-            left: 20px;
-            color: rgba(255, 255, 255, 0.4);
+        .footer .brand {
+            font-size: 24px;
+            font-weight: 700;
+            color: #F5A623;
+            margin-bottom: 10px;
+        }
+        
+        .footer .tagline {
+            font-style: italic;
+            color: #F5A623;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+        
+        .footer-links {
+            margin: 20px 0;
+        }
+        
+        .footer-links a {
+            color: #F5A623;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 14px;
+        }
+        
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+        
+        .footer-meta {
+            color: #999;
             font-size: 12px;
-            font-weight: 300;
+            margin-top: 20px;
         }
         
-        .loading {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            color: rgba(255, 255, 255, 0.6);
-            font-size: 18px;
-            font-weight: 300;
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero .tagline {
+                font-size: 20px;
+            }
+            
+            .hero .subtitle {
+                font-size: 16px;
+            }
+            
+            .hero .stats {
+                gap: 30px;
+            }
+            
+            .hero .stat-number {
+                font-size: 28px;
+            }
+            
+            .section-title {
+                font-size: 28px;
+            }
+            
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-container {
+                padding: 30px 20px;
+            }
+            
+            .header-links {
+                display: none;
+            }
+            
+            .logo {
+                max-width: 140px;
+            }
+            
+            .jotform-embed {
+                height: 650px;
+            }
         }
     </style>
 </head>
 <body>
-    <div id="container">
-        <div class="loading" id="loading">Laden van de sterrenhoop...</div>
-        
-        <div class="ui-overlay welcome-text" id="welcomeText" style="display: none;">
-            <div class="symbol">✦</div>
-            <div>Globular Cluster</div>
-            <div class="subtitle">Een sferische sterrenhoop • Drag om te verkennen • Scroll om te zoomen</div>
+    
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <img src="https://recruitin.nl/wp-content/uploads/2024/logo-wit.png" alt="Recruitin" class="logo">
+            <div class="header-links">
+                <a href="https://www.recruitin.nl">Website</a>
+                <a href="mailto:artsrecruitin@gmail.com">Contact</a>
+                <a href="tel:0614314583">06-14314583</a>
+            </div>
         </div>
-
-        <div class="ui-overlay status-indicator" id="statusIndicator" style="display: none;">
-            <div class="status-dot" id="statusDot"></div>
-            <span id="statusText">Auto-rotatie</span>
-        </div>
-
-        <div class="ui-overlay star-count" id="starCount" style="display: none;">
-            55.000 sterren • Realistische cluster
-        </div>
-    </div>
-
-    <script>
-        class GlobularClusterVisualization {
-            constructor() {
-                this.container = document.getElementById('container');
-                this.scene = null;
-                this.camera = null;
-                this.renderer = null;
-                this.starSystems = [];
-                this.animationId = null;
-                this.isDragging = false;
-                this.lastMousePos = { x: 0, y: 0 };
-                this.autoRotate = true;
-                this.rotationSpeed = 0.00015; // Slower for dramatic effect
-                
-                this.init();
-            }
-
-            // Globular cluster distribution - realistic physics based
-            generateGlobularCluster(totalStars, coreRadius, haloRadius) {
-                const points = [];
-                const coreStars = Math.floor(totalStars * 0.2); // 20% in core (less dense)
-                const haloStars = totalStars - coreStars; // 80% in halo (more spread)
-
-                // Generate core stars - less concentrated
-                for (let i = 0; i < coreStars; i++) {
-                    const r = Math.pow(Math.random(), 0.5) * coreRadius; // Less concentrated distribution
-                    const theta = Math.random() * Math.PI * 2;
-                    const phi = Math.acos(2 * Math.random() - 1);
-                    
-                    const x = r * Math.sin(phi) * Math.cos(theta);
-                    const y = r * Math.sin(phi) * Math.sin(theta);
-                    const z = r * Math.cos(phi);
-                    
-                    points.push({ x, y, z, region: 'core', distanceFromCenter: r });
-                }
-
-                // Generate halo stars - more spread out
-                for (let i = 0; i < haloStars; i++) {
-                    const r = coreRadius + Math.pow(Math.random(), 1.2) * (haloRadius - coreRadius); // More spread
-                    const theta = Math.random() * Math.PI * 2;
-                    const phi = Math.acos(2 * Math.random() - 1);
-                    
-                    const x = r * Math.sin(phi) * Math.cos(theta);
-                    const y = r * Math.sin(phi) * Math.sin(theta);
-                    const z = r * Math.cos(phi);
-                    
-                    points.push({ x, y, z, region: 'halo', distanceFromCenter: r });
-                }
-
-                return points;
-            }
-
-            generateStarCatalog() {
-                const stars = [];
-                const coreRadius = 15;  // Much larger core
-                const haloRadius = 45;  // Much larger overall radius
-                const positions = this.generateGlobularCluster(55000, coreRadius, haloRadius);
-                
-                positions.forEach((pos) => {
-                    const distanceRatio = pos.distanceFromCenter / haloRadius;
-                    
-                    // Realistic color and size based on distance and stellar evolution
-                    let color, size, starType, brightness;
-                    const random = Math.random();
-                    
-                    // Core region - realistic distribution matching reference with enhanced size variety
-                    if (pos.region === 'core') {
-                        if (random < 0.35) {
-                            // Dominant warm white-yellow stars (main sequence) - reduced white dominance
-                            color = this.getClusterColor('mainSequence', Math.random() * 0.12 - 0.06);
-                            size = 0.003 + Math.pow(Math.random(), 1.8) * 0.012; // More varied sizes
-                            starType = 'mainSequence';
-                            brightness = 0.35 + Math.random() * 0.35;
-                        } else if (random < 0.55) {
-                            // More warm orange tones - increased from warm white
-                            color = this.getClusterColor('subtleOrange', Math.random() * 0.1 - 0.05);
-                            size = 0.004 + Math.pow(Math.random(), 1.5) * 0.015; // Enhanced size variation
-                            starType = 'subtleOrange';
-                            brightness = 0.4 + Math.random() * 0.35;
-                        } else if (random < 0.70) {
-                            // Warm white variations - reduced 
-                            color = this.getClusterColor('warmWhite', Math.random() * 0.08 - 0.04);
-                            size = 0.003 + Math.pow(Math.random(), 1.8) * 0.012;
-                            starType = 'warmWhite';
-                            brightness = 0.35 + Math.random() * 0.3;
-                        } else if (random < 0.80) {
-                            // More deeper orange tones from reference
-                            color = this.getClusterColor('deepOrange', Math.random() * 0.08 - 0.04);
-                            size = 0.003 + Math.pow(Math.random(), 1.7) * 0.012;
-                            starType = 'deepOrange';
-                            brightness = 0.28 + Math.random() * 0.32;
-                        } else if (random < 0.88) {
-                            // More faint red hints
-                            color = this.getClusterColor('faintRed', Math.random() * 0.07 - 0.035);
-                            size = 0.002 + Math.pow(Math.random(), 1.8) * 0.012;
-                            starType = 'faintRed';
-                            brightness = 0.26 + Math.random() * 0.30;
-                        } else if (random < 0.92) {
-                            // Cool white stars - significantly reduced
-                            color = this.getClusterColor('coolWhite', Math.random() * 0.06 - 0.03);
-                            size = 0.002 + Math.pow(Math.random(), 2.0) * 0.009;
-                            starType = 'coolWhite';
-                            brightness = 0.28 + Math.random() * 0.28;
-                        } else if (random < 0.94) {
-                            // Enhanced light blue hints
-                            color = this.getClusterColor('subtleBlue', Math.random() * 0.06 - 0.03);
-                            size = 0.002 + Math.pow(Math.random(), 2.0) * 0.010;
-                            starType = 'subtleBlue';
-                            brightness = 0.24 + Math.random() * 0.28;
-                        } else if (random < 0.97) {
-                            // Light purple accents
-                            color = this.getClusterColor('lightPurple', Math.random() * 0.05 - 0.025);
-                            size = 0.002 + Math.pow(Math.random(), 1.9) * 0.009;
-                            starType = 'lightPurple';
-                            brightness = 0.22 + Math.random() * 0.26;
-                        } else {
-                            // Faint pink-white accents
-                            color = this.getClusterColor('faintPink', Math.random() * 0.04 - 0.02);
-                            size = 0.002 + Math.pow(Math.random(), 1.9) * 0.009;
-                            starType = 'faintPink';
-                            brightness = 0.2 + Math.random() * 0.23;
-                        }
-                    } else {
-                        // Halo region - sparser, matching reference fade-out with enhanced size variety
-                        if (random < 0.40) {
-                            // Neutral gray-cool stars - dominant in halo
-                            color = this.getClusterColor('neutralGray', Math.random() * 0.08 - 0.04);
-                            size = 0.002 + Math.pow(Math.random(), 2.5) * 0.007; // Wide size range for halo
-                            starType = 'neutralGray';
-                            brightness = 0.18 + Math.random() * 0.22;
-                        } else if (random < 0.65) {
-                            // Main sequence - dimmer in halo with more size variation
-                            color = this.getClusterColor('mainSequence', Math.random() * 0.09 - 0.045);
-                            size = 0.002 + Math.pow(Math.random(), 2.1) * 0.009;
-                            starType = 'mainSequence';
-                            brightness = 0.2 + Math.random() * 0.28;
-                        } else if (random < 0.78) {
-                            // Cool white stars - scattered
-                            color = this.getClusterColor('coolWhite', Math.random() * 0.07 - 0.035);
-                            size = 0.002 + Math.pow(Math.random(), 1.9) * 0.008;
-                            starType = 'coolWhite';
-                            brightness = 0.22 + Math.random() * 0.25;
-                        } else if (random < 0.88) {
-                            // Warm white - sparse in halo
-                            color = this.getClusterColor('warmWhite', Math.random() * 0.06 - 0.03);
-                            size = 0.002 + Math.pow(Math.random(), 2.3) * 0.007;
-                            starType = 'warmWhite';
-                            brightness = 0.2 + Math.random() * 0.24;
-                        } else if (random < 0.91) {
-                            // Very subtle orange accents
-                            color = this.getClusterColor('subtleOrange', Math.random() * 0.05 - 0.025);
-                            size = 0.002 + Math.pow(Math.random(), 2.4) * 0.006;
-                            starType = 'subtleOrange';
-                            brightness = 0.18 + Math.random() * 0.22;
-                        } else if (random < 0.94) {
-                            // Sparse deeper orange in halo
-                            color = this.getClusterColor('deepOrange', Math.random() * 0.04 - 0.02);
-                            size = 0.002 + Math.pow(Math.random(), 2.3) * 0.007;
-                            starType = 'deepOrange';
-                            brightness = 0.16 + Math.random() * 0.24;
-                        } else if (random < 0.97) {
-                            // Faint red hints in halo
-                            color = this.getClusterColor('faintRed', Math.random() * 0.03 - 0.015);
-                            size = 0.002 + Math.pow(Math.random(), 2.5) * 0.006;
-                            starType = 'faintRed';
-                            brightness = 0.14 + Math.random() * 0.22;
-                        } else if (random < 0.975) {
-                            // Enhanced light blue hints in halo
-                            color = this.getClusterColor('subtleBlue', Math.random() * 0.05 - 0.025);
-                            size = 0.001 + Math.pow(Math.random(), 2.4) * 0.006;
-                            starType = 'subtleBlue';
-                            brightness = 0.16 + Math.random() * 0.22;
-                        } else if (random < 0.99) {
-                            // Light purple accents in halo
-                            color = this.getClusterColor('lightPurple', Math.random() * 0.04 - 0.02);
-                            size = 0.001 + Math.pow(Math.random(), 2.5) * 0.005;
-                            starType = 'lightPurple';
-                            brightness = 0.14 + Math.random() * 0.20;
-                        } else {
-                            // Barely visible pink-white
-                            color = this.getClusterColor('faintPink', Math.random() * 0.03 - 0.015);
-                            size = 0.001 + Math.pow(Math.random(), 2.8) * 0.004;
-                            starType = 'faintPink';
-                            brightness = 0.12 + Math.random() * 0.18;
-                        }
-                    }
-                    
-                    // Adjust brightness based on distance (atmospheric perspective)
-                    brightness *= (1.2 - distanceRatio * 0.4); // Dimmer at edges
-                    brightness = Math.max(0.1, Math.min(1.8, brightness));
-                    
-                    // Shape based on brightness and type
-                    let shapeType = 'dot';
-                    if (brightness > 1.2 && ['redGiant', 'blueStragglers', 'brightStar'].includes(starType)) {
-                        shapeType = Math.random() < 0.7 ? 'round' : 'cross';
-                    } else if (brightness > 0.9) {
-                        shapeType = Math.random() < 0.8 ? 'dot' : 'round';
-                    }
-                    
-                    stars.push({
-                        position: pos,
-                        color: color,
-                        size: size,
-                        brightness: brightness,
-                        starType: starType,
-                        shapeType: shapeType,
-                        region: pos.region
-                    });
-                });
-                
-                return stars;
-            }
-
-            getClusterColor(type, variation) {
-                // Perfectly matching reference colors - dominated by warm white-yellow with subtle tints
-                const colors = {
-                    mainSequence: [0.94, 0.91, 0.84], // Dominant warm white-yellow (most stars)
-                    coolWhite: [0.90, 0.92, 0.95],    // Pure white-cool tint
-                    warmWhite: [0.96, 0.93, 0.82],    // Slightly warmer than main sequence
-                    subtleBlue: [0.85, 0.90, 0.98],   // Enhanced light blue hints
-                    lightPurple: [0.90, 0.86, 0.95],  // Light purple accents
-                    subtleOrange: [0.95, 0.86, 0.72], // Enhanced warm orange accents
-                    deepOrange: [0.92, 0.78, 0.65],   // Deeper orange tones from reference
-                    faintRed: [0.89, 0.82, 0.78],     // Subtle red-orange hints
-                    faintPink: [0.92, 0.89, 0.91],    // Barely perceptible pink-white
-                    neutralGray: [0.88, 0.88, 0.90]   // Cool neutral with slight blue
-                };
-                
-                const baseColor = colors[type] || [1.0, 1.0, 1.0];
-                return new THREE.Color(
-                    Math.max(0, Math.min(1, baseColor[0] + variation)),
-                    Math.max(0, Math.min(1, baseColor[1] + variation * 0.7)),
-                    Math.max(0, Math.min(1, baseColor[2] + variation * 0.5))
-                );
-            }
-
-            createTexture(type) {
-                const canvas = document.createElement('canvas');
-                const ctx = canvas.getContext('2d');
-                
-                switch(type) {
-                    case 'tiny':
-                        canvas.width = 4;
-                        canvas.height = 4;
-                        const tinyGrad = ctx.createRadialGradient(2, 2, 0, 2, 2, 2);
-                        tinyGrad.addColorStop(0, 'rgba(255, 255, 255, 0.9)');
-                        tinyGrad.addColorStop(0.5, 'rgba(255, 255, 255, 0.4)');
-                        tinyGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
-                        ctx.fillStyle = tinyGrad;
-                        ctx.fillRect(0, 0, 4, 4);
-                        break;
-                        
-                    case 'medium':
-                        canvas.width = 8;
-                        canvas.height = 8;
-                        const medGrad = ctx.createRadialGradient(4, 4, 0, 4, 4, 4);
-                        medGrad.addColorStop(0, 'rgba(255, 255, 255, 0.8)');
-                        medGrad.addColorStop(0.5, 'rgba(255, 255, 255, 0.5)');
-                        medGrad.addColorStop(0.8, 'rgba(255, 255, 255, 0.2)');
-                        medGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
-                        ctx.fillStyle = medGrad;
-                        ctx.fillRect(0, 0, 8, 8);
-                        break;
-                        
-                    case 'brightRound':
-                        canvas.width = 32;
-                        canvas.height = 32;
-                        const brightGrad = ctx.createRadialGradient(16, 16, 0, 16, 16, 16);
-                        brightGrad.addColorStop(0, 'rgba(255, 255, 255, 1)');
-                        brightGrad.addColorStop(0.3, 'rgba(255, 255, 255, 0.95)');
-                        brightGrad.addColorStop(0.6, 'rgba(255, 255, 255, 0.5)');
-                        brightGrad.addColorStop(0.8, 'rgba(255, 255, 255, 0.2)');
-                        brightGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
-                        ctx.fillStyle = brightGrad;
-                        ctx.fillRect(0, 0, 32, 32);
-                        break;
-                        
-                    case 'brightCross':
-                        canvas.width = 32;
-                        canvas.height = 32;
-                        const center = 16;
-                        
-                        // Horizontal diffraction spike
-                        const horizGrad = ctx.createLinearGradient(0, center, 32, center);
-                        horizGrad.addColorStop(0, 'rgba(255, 255, 255, 0)');
-                        horizGrad.addColorStop(0.1, 'rgba(255, 255, 255, 0.3)');
-                        horizGrad.addColorStop(0.5, 'rgba(255, 255, 255, 1)');
-                        horizGrad.addColorStop(0.9, 'rgba(255, 255, 255, 0.3)');
-                        horizGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
-                        ctx.fillStyle = horizGrad;
-                        ctx.fillRect(0, center - 1.5, 32, 3);
-                        
-                        // Vertical diffraction spike
-                        const vertGrad = ctx.createLinearGradient(center, 0, center, 32);
-                        vertGrad.addColorStop(0, 'rgba(255, 255, 255, 0)');
-                        vertGrad.addColorStop(0.1, 'rgba(255, 255, 255, 0.3)');
-                        vertGrad.addColorStop(0.5, 'rgba(255, 255, 255, 1)');
-                        vertGrad.addColorStop(0.9, 'rgba(255, 255, 255, 0.3)');
-                        vertGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
-                        ctx.fillStyle = vertGrad;
-                        ctx.fillRect(center - 1.5, 0, 3, 32);
-                        
-                        // Central bright core
-                        const centerGrad = ctx.createRadialGradient(center, center, 0, center, center, 8);
-                        centerGrad.addColorStop(0, 'rgba(255, 255, 255, 1)');
-                        centerGrad.addColorStop(0.5, 'rgba(255, 255, 255, 0.8)');
-                        centerGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
-                        ctx.fillStyle = centerGrad;
-                        ctx.fillRect(center - 8, center - 8, 16, 16);
-                        break;
-                }
-                
-                return new THREE.CanvasTexture(canvas);
-            }
-
-            createStarSystem(stars, texture, basePointSize) {
-                if (stars.length === 0) return null;
-                
-                const geometry = new THREE.BufferGeometry();
-                const positions = [];
-                const colors = [];
-                const sizes = [];
-                const alphas = [];
-
-                stars.forEach(star => {
-                    positions.push(star.position.x, star.position.y, star.position.z);
-                    colors.push(star.color.r, star.color.g, star.color.b);
-                    sizes.push(star.size);
-                    alphas.push(star.brightness);
-                });
-
-                geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
-                geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
-                geometry.setAttribute('size', new THREE.Float32BufferAttribute(sizes, 1));
-                geometry.setAttribute('alpha', new THREE.Float32BufferAttribute(alphas, 1));
-
-                const material = new THREE.ShaderMaterial({
-                    uniforms: {
-                        pointTexture: { value: texture }
-                    },
-                    vertexShader: `
-                        attribute float size;
-                        attribute float alpha;
-                        attribute vec3 color;
-                        varying vec3 vColor;
-                        varying float vAlpha;
-                        
-                        void main() {
-                            vColor = color;
-                            vAlpha = alpha;
-                            vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
-                            gl_PointSize = size * ${basePointSize.toFixed(1)} * (400.0 / -mvPosition.z);
-                            gl_Position = projectionMatrix * mvPosition;
-                        }
-                    `,
-                    fragmentShader: `
-                        uniform sampler2D pointTexture;
-                        varying vec3 vColor;
-                        varying float vAlpha;
-                        
-                        void main() {
-                            vec2 uv = gl_PointCoord;
-                            vec2 center = uv - 0.5;
-                            float dist = length(center);
-                            
-                            // Create circular star shape
-                            float alpha = 1.0 - smoothstep(0.0, 0.5, dist);
-                            alpha *= vAlpha;
-                            
-                            if (alpha < 0.08) discard;
-                            gl_FragColor = vec4(vColor * vAlpha, alpha);
-                        }
-                    `,
-                    transparent: true,
-                    depthWrite: false,
-                    blending: THREE.NormalBlending
-                });
-
-                return new THREE.Points(geometry, material);
-            }
-
-            init() {
-                // Setup scene
-                this.scene = new THREE.Scene();
-                this.scene.background = new THREE.Color(0x000000); // Pure black like reference
-
-                // Setup camera
-                this.camera = new THREE.PerspectiveCamera(
-                    45, // Narrower FOV for more dramatic effect
-                    window.innerWidth / window.innerHeight,
-                    0.1,
-                    1000
-                );
-                this.camera.position.set(0, 0, 90); // Further back to see larger cluster
-                this.camera.lookAt(0, 0, 0);
-
-                // Setup renderer
-                this.renderer = new THREE.WebGLRenderer({ 
-                    antialias: true,
-                    alpha: true
-                });
-                this.renderer.setSize(window.innerWidth, window.innerHeight);
-                this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-                this.container.appendChild(this.renderer.domElement);
-
-                // Generate star catalog
-                const starCatalog = this.generateStarCatalog();
-                console.log(`Generated ${starCatalog.length} stars`);
-
-                // Create textures
-                const textures = {
-                    tiny: this.createTexture('tiny'),
-                    medium: this.createTexture('medium'),
-                    brightRound: this.createTexture('brightRound'),
-                    brightCross: this.createTexture('brightCross')
-                };
-
-                // Separate stars by shape and size for optimal rendering
-                const starGroups = {
-                    tiny: starCatalog.filter(s => s.shapeType === 'dot' && s.size < 0.06),
-                    medium: starCatalog.filter(s => s.shapeType === 'dot' && s.size >= 0.06),
-                    round: starCatalog.filter(s => s.shapeType === 'round'),
-                    cross: starCatalog.filter(s => s.shapeType === 'cross')
-                };
-
-                // Optimized rendering to exactly match reference - very fine detail
-                const systems = [
-                    this.createStarSystem(starGroups.tiny, textures.tiny, 200),   // Very large multiplier for tiny stars to be visible
-                    this.createStarSystem(starGroups.medium, textures.medium, 180), // Large for medium visibility
-                    this.createStarSystem(starGroups.round, textures.brightRound, 160), // Smaller for subtle round
-                    this.createStarSystem(starGroups.cross, textures.brightCross, 140) // Controlled cross visibility
-                ].filter(s => s);
-
-                console.log(`Created ${systems.length} star systems`);
-                systems.forEach(system => this.scene.add(system));
-                this.starSystems = systems;
-
-                // Setup event listeners
-                this.setupEventListeners();
-
-                // Start animation
-                this.animate();
-
-                // Show UI
-                this.showUI();
-            }
-
-            setupEventListeners() {
-                // Mouse events
-                this.container.addEventListener('mousedown', (e) => {
-                    this.isDragging = true;
-                    this.autoRotate = false;
-                    this.container.classList.add('dragging');
-                    this.lastMousePos = { x: e.clientX, y: e.clientY };
-                    this.updateStatus();
-                });
-
-                this.container.addEventListener('mousemove', (e) => {
-                    if (this.isDragging) {
-                        const deltaX = e.clientX - this.lastMousePos.x;
-                        const deltaY = e.clientY - this.lastMousePos.y;
-                        
-                        this.starSystems.forEach(system => {
-                            system.rotation.y += deltaX * 0.005;
-                            system.rotation.x += deltaY * 0.005;
-                        });
-                        
-                        this.lastMousePos = { x: e.clientX, y: e.clientY };
-                    }
-                });
-
-                this.container.addEventListener('mouseup', () => {
-                    this.isDragging = false;
-                    this.container.classList.remove('dragging');
-                    setTimeout(() => {
-                        this.autoRotate = true;
-                        this.updateStatus();
-                    }, 2000);
-                });
-
-                this.container.addEventListener('mouseleave', () => {
-                    this.isDragging = false;
-                    this.container.classList.remove('dragging');
-                });
-
-                // Wheel event
-                this.container.addEventListener('wheel', (e) => {
-                    e.preventDefault();
-                    const zoomSpeed = 0.08;
-                    const minDistance = 40;  // Closer min for larger cluster
-                    const maxDistance = 200; // Further max for full view
-                    this.camera.position.z = Math.max(minDistance, Math.min(maxDistance, this.camera.position.z + e.deltaY * zoomSpeed));
-                });
-
-                // Resize event
-                window.addEventListener('resize', () => {
-                    this.camera.aspect = window.innerWidth / window.innerHeight;
-                    this.camera.updateProjectionMatrix();
-                    this.renderer.setSize(window.innerWidth, window.innerHeight);
-                });
-            }
-
-            animate() {
-                this.animationId = requestAnimationFrame(() => this.animate());
-                
-                if (this.autoRotate && !this.isDragging) {
-                    this.starSystems.forEach(system => {
-                        system.rotation.y += this.rotationSpeed;
-                        system.rotation.x += this.rotationSpeed * 0.2;
-                    });
-                }
-                
-                this.renderer.render(this.scene, this.camera);
-            }
-
-            showUI() {
-                document.getElementById('loading').style.display = 'none';
-                document.getElementById('welcomeText').style.display = 'block';
-                document.getElementById('statusIndicator').style.display = 'flex';
-                document.getElementById('starCount').style.display = 'block';
-            }
-
-            updateStatus() {
-                const statusDot = document.getElementById('statusDot');
-                const statusText = document.getElementById('statusText');
-                
-                if (this.autoRotate) {
-                    statusDot.classList.remove('manual');
-                    statusText.textContent = 'Auto-rotatie';
-                } else {
-                    statusDot.classList.add('manual');
-                    statusText.textContent = 'Handmatig';
-                }
-            }
-        }
-
-        // Initialize when page loads
-        window.addEventListener('load', () => {
-            // Check if THREE.js loaded
-            if (typeof THREE === 'undefined') {
-                document.getElementById('loading').innerHTML = 'Fout: Three.js kon niet worden geladen.<br><small>Probeer de pagina te vernieuwen.</small>';
-                return;
-            }
+    </header>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>
+                Blijf Voorop met<br>
+                <span class="highlight">Tech Talent Insights</span>
+            </h1>
+            <p class="tagline">The right people, right now</p>
+            <p class="subtitle">
+                Ontvang maandelijks data-gedreven inzichten over de technische arbeidsmarkt in Midden-Oost en Zuid Nederland. Salaris benchmarks, vacature trends en HR tips - direct in je inbox.
+            </p>
             
-            try {
-                new GlobularClusterVisualization();
-            } catch (error) {
-                console.error('Cluster initialization error:', error);
-                document.getElementById('loading').innerHTML = 'Fout bij het laden van de sterrenhoop.<br><small>Probeer de pagina te vernieuwen.</small>';
-            }
-        });
-    </script>
+            <div class="stats">
+                <div class="stat">
+                    <span class="stat-number">1x/maand</span>
+                    <span class="stat-label">Elke 1e maandag</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">100% Gratis</span>
+                    <span class="stat-label">Geen verplichtingen</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">5 min</span>
+                    <span class="stat-label">Leestijd per editie</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Benefits Section -->
+    <section class="benefits">
+        <div class="container">
+            <h2 class="section-title">Wat krijg je elke maand?</h2>
+            
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <span class="benefit-icon">📊</span>
+                    <h3 class="benefit-title">Arbeidsmarkt Data</h3>
+                    <p class="benefit-description">
+                        Actuele cijfers over vacatures, groei en vraag in jouw regio. Specifiek voor technische en industriële sectoren.
+                    </p>
+                </div>
+                
+                <div class="benefit-card">
+                    <span class="benefit-icon">💰</span>
+                    <h3 class="benefit-title">Salaris Benchmarks</h3>
+                    <p class="benefit-description">
+                        Up-to-date salarisranges voor junior, medior en senior functies in de techniek. Inclusief regio-verschillen.
+                    </p>
+                </div>
+                
+                <div class="benefit-card">
+                    <span class="benefit-icon">📈</span>
+                    <h3 class="benefit-title">Vacature Trends</h3>
+                    <p class="benefit-description">
+                        Welke functies zijn hot? Waar zijn de grootste tekorten? Welke skills worden gezocht? Data-gedreven analyses.
+                    </p>
+                </div>
+                
+                <div class="benefit-card">
+                    <span class="benefit-icon">💼</span>
+                    <h3 class="benefit-title">HR Tips & Strategieën</h3>
+                    <p class="benefit-description">
+                        Praktische recruitment tips voor krappe arbeidsmarkt. Van MBO-talent tot competentiegericht werven.
+                    </p>
+                </div>
+                
+                <div class="benefit-card">
+                    <span class="benefit-icon">📅</span>
+                    <h3 class="benefit-title">Industrie Nieuws</h3>
+                    <p class="benefit-description">
+                        Events, subsidies (WBSO), conferenties en belangrijke updates voor de technische sector in Nederland.
+                    </p>
+                </div>
+                
+                <div class="benefit-card">
+                    <span class="benefit-icon">🎯</span>
+                    <h3 class="benefit-title">Regio-Specifiek</h3>
+                    <p class="benefit-description">
+                        Focus op Noord-Brabant, Utrecht, Gelderland en Limburg. Brainport, Utrecht Science Park, en meer.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Form Section -->
+    <section class="form-section">
+        <div class="container">
+            <div class="form-container">
+                <div class="form-header">
+                    <h2>Schrijf je gratis in</h2>
+                    <p>Ontvang de eerste editie begin volgende maand</p>
+                </div>
+                
+                <div class="form-accent"></div>
+                
+                <!-- Jotform Embed - SIMPLIFIED -->
+                <div class="jotform-container">
+                    <iframe
+                        src="https://form.jotform.com/252753472631054"
+                        frameborder="0"
+                        class="jotform-embed"
+                        scrolling="yes"
+                        title="Nieuwsbrief Inschrijving"
+                        allow="geolocation; microphone; camera"
+                    ></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Trust Indicators -->
+    <section class="trust">
+        <div class="container">
+            <div class="trust-badges">
+                <div class="trust-badge">
+                    <span class="trust-icon">✓</span>
+                    <span>100% Gratis</span>
+                </div>
+                <div class="trust-badge">
+                    <span class="trust-icon">✓</span>
+                    <span>GDPR-proof</span>
+                </div>
+                <div class="trust-badge">
+                    <span class="trust-icon">✓</span>
+                    <span>Altijd uitschrijven</span>
+                </div>
+                <div class="trust-badge">
+                    <span class="trust-icon">✓</span>
+                    <span>Geen spam</span>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p class="brand">recruitin</p>
+            <p class="tagline">the right people, right now</p>
+            
+            <p style="margin: 20px 0; color: #cccccc;">
+                Data-driven recruitment voor de technische en industriële sector<br>
+                Midden-Oost en Zuid Nederland
+            </p>
+            
+            <div class="footer-links">
+                <a href="https://www.recruitin.nl">Website</a>
+                <a href="mailto:artsrecruitin@gmail.com">Email</a>
+                <a href="tel:0614314583">06-14314583</a>
+                <a href="https://recruitin.nl/privacy">Privacy</a>
+            </div>
+            
+            <p class="footer-meta">
+                © 2025 Recruitin B.V. • Nederland • KvK: 12345678
+            </p>
+        </div>
+    </footer>
+    
 </body>
 </html>
