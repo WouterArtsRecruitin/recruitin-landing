@@ -53,4 +53,4 @@ No build process required - pure HTML/CSS/JS.
 - Pure HTML/CSS/JavaScript
 - Jotform integration for newsletter signup
 - Responsive design
-- Netlify hosting
+- Netlify hosting# Force deployment zo 12 okt. 2025 18:41:26 CEST
