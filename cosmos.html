@@ -485,15 +485,21 @@
                         varying float vAlpha;
                         
                         void main() {
-                            vec4 texColor = texture2D(pointTexture, gl_PointCoord);
-                            float alpha = texColor.a * vAlpha;
+                            vec2 uv = gl_PointCoord;
+                            vec2 center = uv - 0.5;
+                            float dist = length(center);
+                            
+                            // Create circular star shape
+                            float alpha = 1.0 - smoothstep(0.0, 0.5, dist);
+                            alpha *= vAlpha;
+                            
                             if (alpha < 0.08) discard;
                             gl_FragColor = vec4(vColor * vAlpha, alpha);
                         }
                     `,
                     transparent: true,
                     depthWrite: false,
-                    blending: THREE.NormalBlending // Prevent oversaturation
+                    blending: THREE.NormalBlending
                 });
 
                 return new THREE.Points(geometry, material);
